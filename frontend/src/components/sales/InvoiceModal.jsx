@@ -43,12 +43,12 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
           <div style={{ background: '#ffffff', padding: '16px 22px', borderBottom: `3px solid ${accent}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
 
-              {/* Left: Logo only — big */}
-              <div style={{ flexShrink: 0, width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {bInfo.logoBase64
-                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 90, height: 90, objectFit: 'contain' }} />
-                  : <img src="/icon.png" alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
-                }
+              {/* Left: address, phone, email */}
+              <div style={{ flexShrink: 0, minWidth: 160 }}>
+                {address && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{address}</div>}
+                {phone && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>Tel: {phone}</div>}
+                {email && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{email}</div>}
+                {vatNo && <div style={{ fontSize: 11, color: '#666', lineHeight: 1.7 }}>VAT: {vatNo}</div>}
               </div>
 
               {/* Center: English name (black) + Arabic name (orange) */}
@@ -61,12 +61,12 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
                 </div>
               </div>
 
-              {/* Right: address, phone, email */}
-              <div style={{ flexShrink: 0, textAlign: 'right', minWidth: 160 }}>
-                {address && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>Tel: {phone}</div>}
-                {email && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{email}</div>}
-                {vatNo && <div style={{ fontSize: 11, color: '#666', lineHeight: 1.7 }}>VAT: {vatNo}</div>}
+              {/* Right: Logo only — big */}
+              <div style={{ flexShrink: 0, width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {bInfo.logoBase64
+                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 90, height: 90, objectFit: 'contain' }} />
+                  : <img src="/icon.png" alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
+                }
               </div>
 
             </div>
