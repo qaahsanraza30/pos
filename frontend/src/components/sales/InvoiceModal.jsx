@@ -41,35 +41,31 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
 
           {/* ── ORANGE HEADER BAR ── */}
           <div style={{ background: `linear-gradient(135deg, ${accent}, ${accent}dd)`, padding: '16px 22px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
 
               {/* Left: English */}
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', letterSpacing: '0.5px', lineHeight: 1.2, textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', letterSpacing: '0.5px', lineHeight: 1.2, textTransform: 'uppercase', marginBottom: 6 }}>
                   {shopName}
                 </div>
-                {address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 5, lineHeight: 1.5 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 3 }}>📞 {phone}</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 3 }}>✉ {email}</div>}
-              </div>
-
-              {/* Center: Logo only — big, no bg, no border */}
-              <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', width: 72, height: 72 }}>
-                {bInfo.logoBase64
-                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 72, height: 72, objectFit: 'contain' }} />
-                  : <img src="/icon.png" alt="logo" style={{ width: 64, height: 64, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
-                }
+                {address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>}
+                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>📞 {phone}</div>}
+                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>✉ {email}</div>}
+                {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3 }}>VAT: {vatNo}</div>}
               </div>
 
               {/* Right: Arabic */}
               <div style={{ flex: 1, textAlign: 'right', fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
-                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', lineHeight: 1.2 }}>
+                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', lineHeight: 1.2, marginBottom: 6 }}>
                   {shopNameAr}
                 </div>
-                {addressAr && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 5, lineHeight: 1.5, direction: 'rtl' }}>{addressAr}</div>}
-                {address && !addressAr && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 5, lineHeight: 1.5 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 3 }}>{phone} 📞</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', marginTop: 3 }}>{email} ✉</div>}
+                {addressAr
+                  ? <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6, direction: 'rtl' }}>{addressAr}</div>
+                  : address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>
+                }
+                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{phone} 📞</div>}
+                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email} ✉</div>}
+                {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3, direction: 'rtl' }}>رقم ضريبي: {vatNo}</div>}
               </div>
 
             </div>
