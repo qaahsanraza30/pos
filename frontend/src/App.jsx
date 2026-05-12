@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import Sales from './pages/Sales';
 import Inventory from './pages/Inventory';
 import SpareParts from './pages/SpareParts';
+import Checkups from './pages/Checkups';
 import Reports from './pages/Reports';
 import Suppliers from './pages/Suppliers';
 import Settings from './pages/Settings';
@@ -81,6 +82,7 @@ function UserLayout({ user, sidebarOpen, setSidebarOpen, onLogout, onUpdate }) {
           <Route path="/sales" element={<Sales user={user} />} />
           <Route path="/inventory" element={<Inventory user={user} />} />
           <Route path="/spare-parts" element={<SpareParts user={user} />} />
+          <Route path="/checkups" element={<Checkups user={user} />} />
           <Route path="/suppliers" element={<Suppliers user={user} />} />
           <Route path="/reports" element={<Reports user={user} />} />
           <Route path="/settings" element={<Settings user={user} />} />

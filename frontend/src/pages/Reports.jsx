@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { reportsAPI, sparePartsAPI } from '../api';
+import { reportsAPI, sparePartsAPI, checkupsAPI } from '../api';
 import {
   MdPrint, MdBarChart, MdInventory2, MdTrendingUp, MdShowChart,
   MdAttachMoney, MdDiscount, MdChevronLeft, MdChevronRight, MdAutoGraph, MdWarning
@@ -28,6 +28,7 @@ export default function Reports({ user }) {
   const [salesRep, setSalesRep] = useState(null);
   const [invRep, setInvRep] = useState(null);
   const [spRep, setSpRep] = useState(null);
+  const [checkupRep, setCheckupRep] = useState(null);
   const [payments, setPayments] = useState([]);
   const [yearly, setYearly] = useState(null);
   const [tab, setTab] = useState('sales');
@@ -64,6 +65,7 @@ export default function Reports({ user }) {
     reportsAPI.getInventory().then(r => setInvRep(r.data));
     reportsAPI.getPaymentsChart().then(r => setPayments(r.data));
     if (biz === 'tyre_shop') sparePartsAPI.getSummary().then(r => setSpRep(r.data)).catch(() => {});
+    if (biz === 'pharmacy') checkupsAPI.getSummary().then(r => setCheckupRep(r.data)).catch(() => {});
   }, [from, to]);
 
   useEffect(() => { reportsAPI.getYearly().then(r => setYearly(r.data)); }, []);
@@ -263,6 +265,14 @@ export default function Reports({ user }) {
               <GradCard label="Parts Stock" value={spRep.totalStock||0} icon={MdBarChart} gradient="linear-gradient(135deg,#06b6d4,#0891b2)" shadow="0 8px 24px rgba(6,182,212,0.3)" />
               <GradCard label="Parts Low Stock" value={spRep.lowStock||0} icon={MdWarning} gradient="linear-gradient(135deg,#f59e0b,#d97706)" shadow="0 8px 24px rgba(245,158,11,0.3)" />
               <GradCard label="Parts Value" value={`${cur}${fmt(spRep.totalValue||0)}`} icon={MdTrendingUp} gradient="linear-gradient(135deg,#ec4899,#db2777)" shadow="0 8px 24px rgba(236,72,153,0.3)" />
+            </div>
+          )}
+          {checkupRep && (
+            <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4,1fr)', gap:14, marginBottom:24 }}>
+              <GradCard label="Total Checkups" value={checkupRep.total||0} icon={MdBarChart} gradient="linear-gradient(135deg,#06b6d4,#0891b2)" shadow="0 8px 24px rgba(6,182,212,0.3)" />
+              <GradCard label="Checkup Revenue" value={`${cur}${fmt(checkupRep.totalRevenue||0)}`} icon={MdAttachMoney} gradient="linear-gradient(135deg,#8b5cf6,#7c3aed)" shadow="0 8px 24px rgba(139,92,246,0.3)" />
+              <GradCard label="Today's Checkups" value={checkupRep.todayCount||0} icon={MdTrendingUp} gradient="linear-gradient(135deg,#f59e0b,#d97706)" shadow="0 8px 24px rgba(245,158,11,0.3)" />
+              <GradCard label="Today's Revenue" value={`${cur}${fmt(checkupRep.todayRevenue||0)}`} icon={MdTrendingUp} gradient="linear-gradient(135deg,#ec4899,#db2777)" shadow="0 8px 24px rgba(236,72,153,0.3)" />
             </div>
           )}
           <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap:18, marginBottom:24 }}>

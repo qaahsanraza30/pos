@@ -355,6 +355,31 @@ const initDb = async () => {
       )
     `);
 
+    // ── PHARMACY CHECKUPS ──
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS checkup_types (
+        id          SERIAL PRIMARY KEY,
+        user_id     INTEGER NOT NULL,
+        name        TEXT NOT NULL,
+        fee         NUMERIC NOT NULL,
+        description TEXT,
+        created_at  TIMESTAMPTZ DEFAULT NOW()
+      )
+    `);
+
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS checkups (
+        id               SERIAL PRIMARY KEY,
+        user_id          INTEGER NOT NULL,
+        patient_name     TEXT NOT NULL,
+        checkup_type_id  INTEGER,
+        fee              NUMERIC NOT NULL,
+        notes            TEXT,
+        payment_method   TEXT DEFAULT 'Cash',
+        created_at       TIMESTAMPTZ DEFAULT NOW()
+      )
+    `);
+
     // ── DEFAULT ADMIN ──
     const adminCount = await client.query('SELECT COUNT(*) as c FROM admins');
     if (parseInt(adminCount.rows[0].c) === 0) {

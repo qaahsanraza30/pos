@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   MdClose, MdSpaceDashboard, MdReceiptLong,
-  MdWarehouse, MdLocalShipping, MdInsertChart, MdTune, MdLogout, MdPerson, MdKeyboardArrowUp
+  MdWarehouse, MdLocalShipping, MdInsertChart, MdTune, MdLogout, MdPerson, MdKeyboardArrowUp, MdMedicalServices
 } from 'react-icons/md';
 import { FaUserCircle } from 'react-icons/fa';
 import { useState } from 'react';
@@ -20,6 +20,7 @@ const getNav = (cfg) => [
     items: [
       { to: '/inventory', icon: MdWarehouse, label: cfg.inventoryLabel },
       ...(cfg.label === 'Tyre Shop' ? [{ to: '/spare-parts', icon: MdWarehouse, label: 'Spare Parts' }] : []),
+      ...(cfg.label === 'Pharmacy' ? [{ to: '/checkups', icon: MdMedicalServices, label: 'Checkups' }] : []),
       { to: '/suppliers', icon: MdLocalShipping, label: cfg.suppliersLabel },
       { to: '/reports', icon: MdInsertChart, label: 'Reports' },
     ]

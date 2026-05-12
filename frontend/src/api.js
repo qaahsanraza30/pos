@@ -86,4 +86,15 @@ export const adminAPI = {
   getMrr: () => api.get('/admin/mrr'),
 };
 
+export const checkupsAPI = {
+  getTypes: () => api.get('/checkups/types'),
+  createType: (data) => api.post('/checkups/types', data),
+  updateType: (id, data) => api.put(`/checkups/types/${id}`, data),
+  deleteType: (id) => api.delete(`/checkups/types/${id}`),
+  getAll: (params) => api.get('/checkups', { params }),
+  create: (data) => api.post('/checkups', data),
+  delete: (id) => api.delete(`/checkups/${id}`),
+  getSummary: () => api.get('/checkups/stats/summary'),
+};
+
 export default api;
