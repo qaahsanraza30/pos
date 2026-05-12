@@ -79,39 +79,37 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
           </div>
 
           {/* ── META INFO ── */}
-          <div style={{ padding: '12px 22px 8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 16px' }}>
-            {/* English left */}
-            <div>
-              {[
-                ['Invoice No', `#${lastSale.id}`],
-                ['Date', dateStr],
-                ['Time', timeStr],
-                ['Cashier', user?.name || 'Admin'],
-                ...(lastSale.customer_name?.trim() ? [['Customer', lastSale.customer_name]] : []),
-              ].map(([label, value]) => (
-                <div key={label} style={{ display: 'flex', fontSize: 11.5, lineHeight: 1.9 }}>
-                  <span style={{ width: 72, color: '#666', fontWeight: 600 }}>{label}</span>
-                  <span style={{ color: '#333', marginRight: 4 }}>:</span>
-                  <span style={{ color: '#111', fontWeight: 700 }}>{value}</span>
-                </div>
-              ))}
-            </div>
-            {/* Arabic right */}
-            <div style={{ direction: 'rtl', textAlign: 'right', fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
-              {[
-                ['رقم الفاتورة', `#${lastSale.id}`],
-                ['التاريخ', dateStr],
-                ['الوقت', timeStr],
-                ['الكاشير', user?.name || 'المسؤول'],
-                ...(lastSale.customer_name?.trim() ? [['العميل', lastSale.customer_name]] : []),
-              ].map(([label, value]) => (
-                <div key={label} style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', fontSize: 11.5, lineHeight: 1.9 }}>
-                  <span style={{ color: '#111', fontWeight: 700, direction: 'ltr' }}>{value}</span>
-                  <span style={{ color: '#333', margin: '0 4px' }}>:</span>
-                  <span style={{ color: '#666', fontWeight: 600 }}>{label}</span>
-                </div>
-              ))}
-            </div>
+          <div style={{ padding: '12px 22px 8px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
+              <tbody>
+                {[
+                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,  arLabel: 'رقم الفاتورة', arVal: `#${lastSale.id}` },
+                  { enLabel: 'Date',       enVal: dateStr,             arLabel: 'التاريخ',      arVal: dateStr },
+                  { enLabel: 'Time',       enVal: timeStr,             arLabel: 'الوقت',        arVal: timeStr },
+                  { enLabel: 'Cashier',    enVal: user?.name||'Admin', arLabel: 'الكاشير',      arVal: user?.name||'Admin' },
+                  ...(lastSale.customer_name?.trim() ? [{ enLabel:'Customer', enVal:lastSale.customer_name, arLabel:'العميل', arVal:lastSale.customer_name }] : []),
+                ].map(row => (
+                  <tr key={row.enLabel}>
+                    {/* English: label | colon | value */}
+                    <td style={{ padding: '2px 0', width: '50%' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', lineHeight: 1.9 }}>
+                        <span style={{ width: 72, color: '#666', fontWeight: 600 }}>{row.enLabel}</span>
+                        <span style={{ color: '#333', marginRight: 4 }}>:</span>
+                        <span style={{ color: '#111', fontWeight: 700 }}>{row.enVal}</span>
+                      </div>
+                    </td>
+                    {/* Arabic: value | colon | label (RTL order visually) */}
+                    <td style={{ padding: '2px 0', width: '50%' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', lineHeight: 1.9, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
+                        <span style={{ color: '#111', fontWeight: 700 }}>{row.arVal}</span>
+                        <span style={{ color: '#333', margin: '0 4px' }}>:</span>
+                        <span style={{ color: '#666', fontWeight: 600 }}>{row.arLabel}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <Dash my={4} />
