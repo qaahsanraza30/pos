@@ -49,9 +49,17 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
                   {shopName}
                 </div>
                 {address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>📞 {phone}</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>✉ {email}</div>}
+                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>Tel: {phone}</div>}
+                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email}</div>}
                 {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3 }}>VAT: {vatNo}</div>}
+              </div>
+
+              {/* Center: Logo */}
+              <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', width: 70, height: 70 }}>
+                {bInfo.logoBase64
+                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 70, height: 70, objectFit: 'contain' }} />
+                  : <img src="/icon.png" alt="logo" style={{ width: 60, height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                }
               </div>
 
               {/* Right: Arabic */}
@@ -63,8 +71,8 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
                   ? <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6, direction: 'rtl' }}>{addressAr}</div>
                   : address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>
                 }
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{phone} 📞</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email} ✉</div>}
+                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{phone}</div>}
+                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email}</div>}
                 {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3, direction: 'rtl' }}>رقم ضريبي: {vatNo}</div>}
               </div>
 
