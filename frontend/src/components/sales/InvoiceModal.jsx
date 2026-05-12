@@ -105,8 +105,8 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
                 ['الكاشير', user?.name || 'المسؤول'],
                 ...(lastSale.customer_name?.trim() ? [['العميل', lastSale.customer_name]] : []),
               ].map(([label, value]) => (
-                <div key={label} style={{ display: 'flex', justifyContent: 'flex-end', fontSize: 11.5, lineHeight: 1.9 }}>
-                  <span style={{ color: '#111', fontWeight: 700 }}>{value}</span>
+                <div key={label} style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', fontSize: 11.5, lineHeight: 1.9 }}>
+                  <span style={{ color: '#111', fontWeight: 700, direction: 'ltr' }}>{value}</span>
                   <span style={{ color: '#333', margin: '0 4px' }}>:</span>
                   <span style={{ color: '#666', fontWeight: 600 }}>{label}</span>
                 </div>
