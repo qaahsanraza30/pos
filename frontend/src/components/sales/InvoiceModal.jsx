@@ -53,12 +53,14 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
 
               {/* Center: English name (black) + Arabic name (orange) */}
               <div style={{ flex: 1, textAlign: 'center' }}>
-                <div style={{ fontSize: 20, fontWeight: 900, color: '#111', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.2 }}>
+                <div style={{ fontSize: 14, fontWeight: 900, color: '#111', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.3 }}>
                   {shopName}
                 </div>
-                <div style={{ fontSize: 18, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.2 }}>
-                  {shopNameAr}
-                </div>
+                {shopNameAr && (
+                  <div style={{ fontSize: 13, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.3 }}>
+                    {shopNameAr}
+                  </div>
+                )}
               </div>
 
               {/* Right: Logo only — big */}
