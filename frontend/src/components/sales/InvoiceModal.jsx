@@ -54,7 +54,10 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
 
               {/* Logo */}
               <div style={{ width: 56, height: 56, borderRadius: 12, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, margin: '0 14px' }}>
-                <img src="/icon.png" alt="logo" style={{ width: 44, height: 44, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                {bInfo.logoBase64
+                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: 8 }} />
+                  : <img src="/icon.png" alt="logo" style={{ width: 44, height: 44, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                }
               </div>
 
               {/* Right: Arabic */}

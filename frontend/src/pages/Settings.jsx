@@ -81,6 +81,43 @@ export default function Settings() {
           <span style={{ fontSize:15, fontWeight:800 }}>Business Info for Print</span>
           <span style={{ fontSize:11.5, color:'var(--gray-400)', fontWeight:500 }}>Shows on invoice/receipt</span>
         </div>
+
+        {/* Logo Upload */}
+        <div style={{ marginBottom:16 }}>
+          <label style={{ display:'block', fontSize:11, fontWeight:700, color:'var(--gray-500)', textTransform:'uppercase', letterSpacing:'0.5px', marginBottom:8 }}>
+            Shop Logo (for Invoice)
+          </label>
+          <div style={{ display:'flex', alignItems:'center', gap:14 }}>
+            {/* Preview */}
+            <div style={{ width:72, height:72, borderRadius:10, border:'2px dashed var(--gray-200)', background:'var(--gray-50)', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', flexShrink:0 }}>
+              {bInfo.logoBase64
+                ? <img src={bInfo.logoBase64} alt="logo" style={{ width:'100%', height:'100%', objectFit:'contain' }} />
+                : <MdBusiness style={{ fontSize:28, color:'var(--gray-300)' }} />
+              }
+            </div>
+            <div style={{ flex:1 }}>
+              <label style={{ display:'inline-flex', alignItems:'center', gap:7, padding:'9px 16px', borderRadius:8, border:'1.5px solid var(--orange)', background:'var(--orange-50)', color:'var(--orange)', fontSize:13, fontWeight:700, cursor:'pointer' }}>
+                <MdBusiness style={{ fontSize:16 }} />
+                {bInfo.logoBase64 ? 'Change Logo' : 'Upload Logo'}
+                <input type="file" accept="image/*" style={{ display:'none' }} onChange={e => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  if (file.size > 500 * 1024) { toast.error('Image too large. Max 500KB'); return; }
+                  const reader = new FileReader();
+                  reader.onload = ev => setBInfo(p => ({ ...p, logoBase64: ev.target.result }));
+                  reader.readAsDataURL(file);
+                }} />
+              </label>
+              {bInfo.logoBase64 && (
+                <button onClick={() => setBInfo(p => ({ ...p, logoBase64: '' }))}
+                  style={{ marginLeft:8, padding:'9px 14px', borderRadius:8, border:'1.5px solid var(--red)', background:'var(--red-bg)', color:'var(--red)', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:'inherit' }}>
+                  Remove
+                </button>
+              )}
+              <div style={{ fontSize:11, color:'var(--gray-400)', marginTop:5 }}>PNG, JPG — max 500KB. Will appear on invoice header.</div>
+            </div>
+          </div>
+        </div>
         <div style={{ display:'grid', gridTemplateColumns: isMobile?'1fr':'1fr 1fr', gap:12 }}>
           {[
             { key:'businessNameAr', label:'اسم المتجر (Arabic)', Icon:MdBusiness,  placeholder:'e.g. متجر الإطارات' },
