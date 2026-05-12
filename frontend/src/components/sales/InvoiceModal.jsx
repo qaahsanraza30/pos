@@ -39,41 +39,34 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
         {/* ══ RECEIPT PAPER ══ */}
         <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: "'Segoe UI', Arial, sans-serif" }}>
 
-          {/* ── ORANGE HEADER BAR ── */}
-          <div style={{ background: `linear-gradient(135deg, ${accent}, ${accent}dd)`, padding: '16px 22px' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
+          {/* ── HEADER BAR — White bg ── */}
+          <div style={{ background: '#ffffff', padding: '16px 22px', borderBottom: `3px solid ${accent}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
 
-              {/* Left: English */}
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', letterSpacing: '0.5px', lineHeight: 1.2, textTransform: 'uppercase', marginBottom: 6 }}>
+              {/* Left: Logo only — big */}
+              <div style={{ flexShrink: 0, width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {bInfo.logoBase64
+                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 90, height: 90, objectFit: 'contain' }} />
+                  : <img src="/icon.png" alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
+                }
+              </div>
+
+              {/* Center: English name (black) + Arabic name (orange) */}
+              <div style={{ flex: 1, textAlign: 'center' }}>
+                <div style={{ fontSize: 20, fontWeight: 900, color: '#111', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.2 }}>
                   {shopName}
                 </div>
-                {address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>Tel: {phone}</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email}</div>}
-                {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3 }}>VAT: {vatNo}</div>}
-              </div>
-
-              {/* Center: Logo */}
-              <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', width: 70, height: 70 }}>
-                {bInfo.logoBase64
-                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 70, height: 70, objectFit: 'contain' }} />
-                  : <img src="/icon.png" alt="logo" style={{ width: 60, height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
-                }
-              </div>
-
-              {/* Right: Arabic */}
-              <div style={{ flex: 1, textAlign: 'right', fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
-                <div style={{ fontSize: 18, fontWeight: 900, color: 'white', lineHeight: 1.2, marginBottom: 6 }}>
+                <div style={{ fontSize: 18, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.2 }}>
                   {shopNameAr}
                 </div>
-                {addressAr
-                  ? <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6, direction: 'rtl' }}>{addressAr}</div>
-                  : address && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{address}</div>
-                }
-                {phone && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{phone}</div>}
-                {email && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 }}>{email}</div>}
-                {vatNo && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 3, direction: 'rtl' }}>رقم ضريبي: {vatNo}</div>}
+              </div>
+
+              {/* Right: address, phone, email */}
+              <div style={{ flexShrink: 0, textAlign: 'right', minWidth: 160 }}>
+                {address && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{address}</div>}
+                {phone && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>Tel: {phone}</div>}
+                {email && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{email}</div>}
+                {vatNo && <div style={{ fontSize: 11, color: '#666', lineHeight: 1.7 }}>VAT: {vatNo}</div>}
               </div>
 
             </div>
