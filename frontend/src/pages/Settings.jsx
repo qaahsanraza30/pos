@@ -83,9 +83,12 @@ export default function Settings() {
         </div>
         <div style={{ display:'grid', gridTemplateColumns: isMobile?'1fr':'1fr 1fr', gap:12 }}>
           {[
-            { key:'address', label:'Address',         Icon:MdLocationOn, placeholder:'e.g. Shop #5, Main Market, Lahore' },
-            { key:'phone',   label:'Phone',           Icon:MdPhone,      placeholder:'e.g. 0300-1234567' },
-            { key:'email',   label:'Email (optional)', Icon:MdInfo,       placeholder:'e.g. info@myshop.com' },
+            { key:'businessNameAr', label:'اسم المتجر (Arabic)', Icon:MdBusiness,  placeholder:'e.g. متجر الإطارات' },
+            { key:'addressAr',      label:'العنوان (Arabic)',     Icon:MdLocationOn, placeholder:'e.g. شارع الملك فهد' },
+            { key:'address',        label:'Address (English)',    Icon:MdLocationOn, placeholder:'e.g. Shop #5, Main Market' },
+            { key:'phone',          label:'Phone',                Icon:MdPhone,      placeholder:'e.g. 0300-1234567' },
+            { key:'email',          label:'Email (optional)',     Icon:MdInfo,       placeholder:'e.g. info@myshop.com' },
+            { key:'vatNo',          label:'VAT / Tax No',         Icon:MdInfo,       placeholder:'e.g. 300123456789003' },
           ].map(f => (
             <div key={f.key}>
               <label style={{ display:'block', fontSize:11, fontWeight:700, color:'var(--gray-500)', textTransform:'uppercase', letterSpacing:'0.5px', marginBottom:5 }}>
