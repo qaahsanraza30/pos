@@ -119,24 +119,33 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
           {/* ── ITEMS TABLE ── */}
           <div style={{ padding: '0 22px' }}>
             {/* Table header */}
-            <div style={{ display: 'grid', gridTemplateColumns: '24px 1fr 40px 40px 72px', gap: 4, padding: '7px 8px', background: accent, borderRadius: 6, marginBottom: 4 }}>
-              <span style={{ fontSize: 10, fontWeight: 800, color: 'white', letterSpacing: '0.5px' }}>#</span>
-              <span style={{ fontSize: 10, fontWeight: 800, color: 'white', letterSpacing: '0.5px' }}>DESCRIPTION / الوصف</span>
-              <span style={{ fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'center', letterSpacing: '0.5px' }}>QTY</span>
-              <span style={{ fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'center', letterSpacing: '0.5px' }}>DIS</span>
-              <span style={{ fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', letterSpacing: '0.5px' }}>AMOUNT</span>
-            </div>
-
-            {/* Items */}
-            {lastSale.items.map((item, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '24px 1fr 40px 40px 72px', gap: 4, padding: '7px 8px', borderBottom: '1px solid #f0f0f0', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, color: '#888', fontWeight: 600 }}>{i + 1}</span>
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: '#111' }}>{getItemName(item)}</span>
-                <span style={{ fontSize: 12, color: '#555', textAlign: 'center' }}>{item.quantity}</span>
-                <span style={{ fontSize: 12, color: '#555', textAlign: 'center' }}>{fmt(item.discount || 0)}</span>
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: '#111', textAlign: 'right' }}>{fmt(item.unit_price * item.quantity)}</span>
-              </div>
-            ))}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ background: accent }}>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'left', width: 28, borderRight: '1px solid rgba(255,255,255,0.3)' }}>#</th>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.3)' }}>DESCRIPTION / الوصف</th>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'center', width: 40, borderRight: '1px solid rgba(255,255,255,0.3)' }}>QTY</th>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 72, borderRight: '1px solid rgba(255,255,255,0.3)' }}>UNIT PRICE</th>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 50, borderRight: '1px solid rgba(255,255,255,0.3)' }}>DIS</th>
+                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 80 }}>AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lastSale.items.map((item, i) => {
+                  const lineTotal = item.unit_price * item.quantity - (item.discount || 0);
+                  return (
+                    <tr key={i} style={{ borderBottom: '1px solid #e0e0e0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#888', fontWeight: 600, borderRight: '1px solid #e0e0e0', textAlign: 'center' }}>{i + 1}</td>
+                      <td style={{ padding: '9px 10px', fontSize: 12.5, fontWeight: 700, color: '#111', borderRight: '1px solid #e0e0e0' }}>{getItemName(item)}</td>
+                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'center', borderRight: '1px solid #e0e0e0' }}>{item.quantity}</td>
+                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'right', borderRight: '1px solid #e0e0e0' }}>{fmt(item.unit_price)}</td>
+                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'right', borderRight: '1px solid #e0e0e0' }}>{fmt(item.discount || 0)}</td>
+                      <td style={{ padding: '9px 10px', fontSize: 12.5, fontWeight: 800, color: '#111', textAlign: 'right' }}>{fmt(lineTotal)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
 
           <Dash my={8} />
