@@ -149,33 +149,33 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
           {/* ── TOTALS ── */}
           <div style={{ padding: '12px 28px 8px', display: 'flex', justifyContent: 'flex-end' }}>
-            <table style={{ minWidth: 280, borderCollapse: 'collapse' }}>
-              <tbody>
-                {[
-                  { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
-                  { label: 'Discount / الخصم',          val: fmt(discount) },
-                  { label: 'Tax / الضريبة',              val: fmt(tax) },
-                ].map(r => (
-                  <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
-                    <td style={{ padding: '5px 12px 5px 0', fontSize: 12.5, color: TM, fontWeight: 700, textAlign: 'left' }}>{r.label}</td>
-                    <td style={{ padding: '5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
-                  </tr>
-                ))}
-                <tr>
-                  <td colSpan={2} style={{ paddingTop: 8 }}>
-                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', background: `${accent}18`, border: `1.5px solid ${accent}`, borderRadius: 6, minWidth: 240 }}>
+            <div style={{ width: 300 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <tbody>
+                  {[
+                    { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
+                    { label: 'Discount / الخصم',          val: fmt(discount) },
+                    { label: 'Tax / الضريبة',              val: fmt(tax) },
+                  ].map(r => (
+                    <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
+                      <td style={{ padding: '5px 12px 5px 0', fontSize: 12.5, color: TM, fontWeight: 700, textAlign: 'left' }}>{r.label}</td>
+                      <td style={{ padding: '5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <td colSpan={2} style={{ paddingTop: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: `${accent}18`, border: `1.5px solid ${accent}`, borderRadius: 6 }}>
                         <div>
-                          <div style={{ fontSize: 11, fontWeight: 800, color: accent, letterSpacing: '0.5px' }}>TOTAL VALUE</div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: accent }}>TOTAL VALUE</div>
                           <div style={{ fontSize: 10, fontWeight: 700, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>إجمالي القيمة</div>
                         </div>
-                        <div style={{ fontSize: 16, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
+                        <div style={{ fontSize: 15, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
                       </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div style={{ borderTop: '1.5px solid #ddd', margin: '4px 28px' }} />
