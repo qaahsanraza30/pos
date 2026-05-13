@@ -45,10 +45,10 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
               {/* Left: address info */}
               <div style={{ flex: 1 }}>
-                {address && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>{address}</div>}
-                {phone   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>Tel: {phone}</div>}
-                {email   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>{email}</div>}
-                {vatNo   && <div style={{ fontSize: 11, color: TM, fontWeight: 600, lineHeight: 1.7 }}>VAT: {vatNo}</div>}
+                {address && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.8 }}><span style={{ fontWeight: 800 }}>Address:</span> {address}</div>}
+                {phone   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.8 }}><span style={{ fontWeight: 800 }}>Phone:</span> {phone}</div>}
+                {email   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.8 }}><span style={{ fontWeight: 800 }}>Email:</span> {email}</div>}
+                {vatNo   && <div style={{ fontSize: 11, color: TM, fontWeight: 600, lineHeight: 1.8 }}><span style={{ fontWeight: 800 }}>VAT:</span> {vatNo}</div>}
               </div>
 
               {/* Center: shop names */}
@@ -63,12 +63,12 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 )}
               </div>
 
-              {/* Right: logo */}
+              {/* Right: logo — bigger */}
               <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
-                <div style={{ width: 80, height: 80 }}>
+                <div style={{ width: 110, height: 110 }}>
                   {bInfo.logoBase64
-                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
-                    : <img src="/icon.png" alt="logo" style={{ width: 72, height: 72, objectFit: 'contain' }} />
+                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 110, height: 110, objectFit: 'contain' }} />
+                    : <img src="/icon.png" alt="logo" style={{ width: 100, height: 100, objectFit: 'contain' }} />
                   }
                 </div>
               </div>
