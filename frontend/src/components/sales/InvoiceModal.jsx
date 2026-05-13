@@ -163,12 +163,14 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 ))}
                 <tr>
                   <td colSpan={2} style={{ paddingTop: 8 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: `${accent}18`, border: `2px solid ${accent}`, borderRadius: 6 }}>
-                      <div>
-                        <div style={{ fontSize: 12, fontWeight: 800, color: accent, letterSpacing: '0.5px' }}>TOTAL VALUE</div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>إجمالي القيمة</div>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', background: `${accent}18`, border: `1.5px solid ${accent}`, borderRadius: 6, minWidth: 240 }}>
+                        <div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: accent, letterSpacing: '0.5px' }}>TOTAL VALUE</div>
+                          <div style={{ fontSize: 10, fontWeight: 700, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>إجمالي القيمة</div>
+                        </div>
+                        <div style={{ fontSize: 16, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
                       </div>
-                      <div style={{ fontSize: 20, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
                     </div>
                   </td>
                 </tr>
