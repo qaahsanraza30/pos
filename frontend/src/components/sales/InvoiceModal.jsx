@@ -37,7 +37,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', maxHeight: '95vh', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
 
         {/* ══ RECEIPT PAPER ══ */}
-        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F }}>
+        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm' }}>
 
           {/* ── HEADER ── */}
           <div style={{ background: '#fff', padding: '20px 28px 14px', borderBottom: `3px solid ${accent}` }}>
@@ -198,7 +198,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
           <div style={{ borderTop: '1.5px solid #ddd', margin: '0 28px' }} />
 
-          {/* ── FOOTER ── */}
+          {/* ── FOOTER — pushed to bottom ── */}
+          <div style={{ flex: 1 }} />
           <div style={{ padding: '12px 28px 20px', textAlign: 'center' }}>
             <div style={{ fontSize: 14, fontWeight: 900, color: accent }}>Thank You! شكراً لك</div>
             <div style={{ fontSize: 12, color: TM, fontWeight: 600, marginTop: 4 }}>We look forward to serving you again · نتطلع لخدمتك مجدداً</div>
