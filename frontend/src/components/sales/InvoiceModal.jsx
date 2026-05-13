@@ -37,7 +37,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', maxHeight: '95vh', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
 
         {/* ══ RECEIPT PAPER ══ */}
-        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm' }}>
+        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm', justifyContent: 'space-between' }}>
 
           {/* ── HEADER ── */}
           <div style={{ background: '#fff', padding: '20px 28px 14px', borderBottom: `3px solid ${accent}` }}>
@@ -178,9 +178,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
           <div style={{ borderTop: '1.5px solid #ddd', margin: '4px 28px' }} />
 
-          {/* ── FOOTER — pushed to bottom ── */}
-          <div style={{ flex: 1 }} />
-          <div style={{ padding: '12px 28px 20px' }}>
+          {/* ── FOOTER — always at bottom ── */}
+          <div style={{ flex: 1, minHeight: 40 }} />
+          <div style={{ padding: '12px 28px 20px', borderTop: '1.5px solid #eee', marginTop: 'auto' }}>
 
             {/* Payment + Signatures */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, alignItems: 'flex-end', marginBottom: 14 }}>
