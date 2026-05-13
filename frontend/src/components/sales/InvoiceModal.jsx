@@ -178,35 +178,39 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
           <div style={{ borderTop: '1.5px solid #ddd', margin: '4px 28px' }} />
 
-          {/* ── PAYMENT + SIGNATURES ── */}
-          <div style={{ padding: '10px 28px 14px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, alignItems: 'flex-end' }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: TS, textTransform: 'uppercase', marginBottom: 4 }}>Payment / الدفع</div>
-              <div style={{ fontSize: 14, fontWeight: 900, color: TD }}>{lastSale.payment_method || 'Cash'}</div>
-            </div>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>Prepared By / الإعداد</div>
-              <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
-              <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>{user?.name || 'Admin'}</div>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>ختم الشركة</div>
-              <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
-              <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>Company Stamp</div>
-            </div>
-          </div>
-
-          <div style={{ borderTop: '1.5px solid #ddd', margin: '0 28px' }} />
-
           {/* ── FOOTER — pushed to bottom ── */}
           <div style={{ flex: 1 }} />
-          <div style={{ padding: '12px 28px 20px', textAlign: 'center' }}>
-            <div style={{ fontSize: 14, fontWeight: 900, color: accent }}>Thank You! شكراً لك</div>
-            <div style={{ fontSize: 12, color: TM, fontWeight: 600, marginTop: 4 }}>We look forward to serving you again · نتطلع لخدمتك مجدداً</div>
-            <div style={{ marginTop: 14 }}>
-              <BarcodeDisplay value={invoiceNum} width={1.6} height={44} fontSize={10} />
-              <div style={{ fontSize: 11, color: TS, fontWeight: 600, marginTop: 3, letterSpacing: '0.5px' }}>
-                INV-{lastSale.id}-{date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '')}
+          <div style={{ padding: '12px 28px 20px' }}>
+
+            {/* Payment + Signatures */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, alignItems: 'flex-end', marginBottom: 14 }}>
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: TS, textTransform: 'uppercase', marginBottom: 4 }}>Payment / الدفع</div>
+                <div style={{ fontSize: 14, fontWeight: 900, color: TD }}>{lastSale.payment_method || 'Cash'}</div>
+              </div>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>Prepared By / الإعداد</div>
+                <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
+                <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>{user?.name || 'Admin'}</div>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>ختم الشركة</div>
+                <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
+                <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>Company Stamp</div>
+              </div>
+            </div>
+
+            <div style={{ borderTop: '1.5px solid #ddd', marginBottom: 14 }} />
+
+            {/* Thank You + Barcode */}
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ fontSize: 14, fontWeight: 900, color: accent }}>Thank You! شكراً لك</div>
+              <div style={{ fontSize: 12, color: TM, fontWeight: 600, marginTop: 4 }}>We look forward to serving you again · نتطلع لخدمتك مجدداً</div>
+              <div style={{ marginTop: 14 }}>
+                <BarcodeDisplay value={invoiceNum} width={1.6} height={44} fontSize={10} />
+                <div style={{ fontSize: 11, color: TS, fontWeight: 600, marginTop: 3, letterSpacing: '0.5px' }}>
+                  INV-{lastSale.id}-{date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '')}
+                </div>
               </div>
             </div>
           </div>
