@@ -524,7 +524,7 @@ tbody tr:last-child td { border-bottom: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ── PRINT ── */
-@page { size: 80mm auto; margin: 0; }
+@page { size: A4 portrait; margin: 0; }
 
 @media print {
   /* Hide everything */
@@ -545,20 +545,23 @@ tbody tr:last-child td { border-bottom: none; }
     transform: translateX(-50%) !important;
     box-shadow: none !important; animation: none !important;
     max-height: none !important; overflow: visible !important;
-    width: 80mm !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
   }
 
   /* Hide the dark button bar when printing */
   .print-hide { display: none !important; visibility: hidden !important; }
 
-  /* Receipt paper fills page cleanly */
+  /* Receipt paper fills A4 page cleanly */
   .print-receipt {
     position: absolute !important;
     top: 0 !important; left: 0 !important;
-    width: 100% !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
     background: white !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    padding: 0 !important;
   }
 
   /* Reports page — show .print-area and all its children */
