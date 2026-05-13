@@ -3,18 +3,17 @@ import BarcodeDisplay from '../BarcodeDisplay';
 
 const fmt = n => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency, onClose, onPrint }) {
+export default function InvoiceModal({ lastSale, themeColor, user, currency, onClose, onPrint }) {
   const cur    = currency || 'QAR';
   const accent = themeColor || '#f97316';
   const bInfo  = (() => { try { return JSON.parse(localStorage.getItem('business_print_info') || '{}'); } catch { return {}; } })();
 
-  const shopName    = user?.business_name || bInfo.businessName || 'YOUR SHOP';
-  const shopNameAr  = bInfo.businessNameAr || 'متجرك';
-  const address     = bInfo.address || '';
-  const addressAr   = bInfo.addressAr || '';
-  const phone       = bInfo.phone || '';
-  const email       = bInfo.email || '';
-  const vatNo       = bInfo.vatNo || '';
+  const shopName   = user?.business_name || bInfo.businessName || 'YOUR SHOP';
+  const shopNameAr = bInfo.businessNameAr || '';
+  const address    = bInfo.address || '';
+  const phone      = bInfo.phone || '';
+  const email      = bInfo.email || '';
+  const vatNo      = bInfo.vatNo || '';
 
   const subtotal   = lastSale.items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
   const discount   = Number(lastSale.discount || 0);
@@ -28,84 +27,85 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
   const getItemName = (item) =>
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
-  const Dash = ({ my = 8, color = '#e0e0e0' }) => (
-    <div style={{ borderTop: `1px dashed ${color}`, margin: `${my}px 0` }} />
-  );
+  const TD = '#111';   // dark text
+  const TM = '#333';   // medium text
+  const TS = '#555';   // sub text
+  const F  = "'Segoe UI', Arial, sans-serif";
 
   return (
     <div className="modal-overlay" style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', padding: '12px', alignItems: 'center' }}>
-      <div style={{ width: '100%', maxWidth: 480, display: 'flex', flexDirection: 'column', maxHeight: '95vh', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
+      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', maxHeight: '95vh', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
 
         {/* ══ RECEIPT PAPER ══ */}
-        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: "'Segoe UI', Arial, sans-serif" }}>
+        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F }}>
 
-          {/* ── HEADER BAR — White bg ── */}
-          <div style={{ background: '#ffffff', padding: '16px 22px', borderBottom: `3px solid ${accent}` }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+          {/* ── HEADER ── */}
+          <div style={{ background: '#fff', padding: '20px 28px 14px', borderBottom: `3px solid ${accent}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
 
-              {/* Left: address, phone, email */}
-              <div style={{ flexShrink: 0, minWidth: 160 }}>
-                {address && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{address}</div>}
-                {phone && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>Tel: {phone}</div>}
-                {email && <div style={{ fontSize: 11, color: '#444', lineHeight: 1.7 }}>{email}</div>}
-                {vatNo && <div style={{ fontSize: 11, color: '#666', lineHeight: 1.7 }}>VAT: {vatNo}</div>}
+              {/* Left: address info */}
+              <div style={{ flex: 1 }}>
+                {address && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>{address}</div>}
+                {phone   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>Tel: {phone}</div>}
+                {email   && <div style={{ fontSize: 12, color: TD, fontWeight: 600, lineHeight: 1.7 }}>{email}</div>}
+                {vatNo   && <div style={{ fontSize: 11, color: TM, fontWeight: 600, lineHeight: 1.7 }}>VAT: {vatNo}</div>}
               </div>
 
-              {/* Center: English name (black) + Arabic name (orange) */}
+              {/* Center: shop names */}
               <div style={{ flex: 1, textAlign: 'center' }}>
-                <div style={{ fontSize: 14, fontWeight: 900, color: '#111', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.3 }}>
+                <div style={{ fontSize: 15, fontWeight: 900, color: TD, letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.3 }}>
                   {shopName}
                 </div>
                 {shopNameAr && (
-                  <div style={{ fontSize: 13, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.3 }}>
+                  <div style={{ fontSize: 14, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.3 }}>
                     {shopNameAr}
                   </div>
                 )}
               </div>
 
-              {/* Right: Logo only — big */}
-              <div style={{ flexShrink: 0, width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {bInfo.logoBase64
-                  ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 90, height: 90, objectFit: 'contain' }} />
-                  : <img src="/icon.png" alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
-                }
+              {/* Right: logo */}
+              <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
+                <div style={{ width: 80, height: 80 }}>
+                  {bInfo.logoBase64
+                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 80, height: 80, objectFit: 'contain' }} />
+                    : <img src="/icon.png" alt="logo" style={{ width: 72, height: 72, objectFit: 'contain' }} />
+                  }
+                </div>
               </div>
 
             </div>
           </div>
 
           {/* ── INVOICE TITLE ── */}
-          <div style={{ background: '#fff8f3', borderBottom: `2px solid ${accent}22`, padding: '10px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ fontSize: 13, fontWeight: 900, color: accent, letterSpacing: '2px', textTransform: 'uppercase' }}>SALES INVOICE</div>
-            <div style={{ fontSize: 13, fontWeight: 900, color: accent, letterSpacing: '1px', fontFamily: "'Segoe UI', Tahoma, sans-serif", direction: 'rtl' }}>فاتورة مبيعات</div>
+          <div style={{ background: `${accent}12`, padding: '8px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${accent}30` }}>
+            <div style={{ fontSize: 14, fontWeight: 900, color: accent, letterSpacing: '2px', textTransform: 'uppercase' }}>SALES INVOICE</div>
+            <div style={{ fontSize: 14, fontWeight: 900, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>فاتورة مبيعات</div>
           </div>
 
           {/* ── META INFO ── */}
-          <div style={{ padding: '12px 22px 8px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
+          <div style={{ padding: '14px 28px 10px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
                 {[
-                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,  arLabel: 'رقم الفاتورة', arVal: `#${lastSale.id}` },
-                  { enLabel: 'Date',       enVal: dateStr,             arLabel: 'التاريخ',      arVal: dateStr },
-                  { enLabel: 'Time',       enVal: timeStr,             arLabel: 'الوقت',        arVal: timeStr },
-                  { enLabel: 'Cashier',    enVal: user?.name||'Admin', arLabel: 'الكاشير',      arVal: user?.name||'Admin' },
-                  ...(lastSale.customer_name?.trim() ? [{ enLabel:'Customer', enVal:lastSale.customer_name, arLabel:'العميل', arVal:lastSale.customer_name }] : []),
+                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,   arLabel: 'رقم الفاتورة', arVal: `#${lastSale.id}` },
+                  { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: dateStr },
+                  { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: timeStr },
+                  { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: user?.name || 'Admin' },
+                  ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: lastSale.customer_name }] : []),
                 ].map(row => (
                   <tr key={row.enLabel}>
-                    {/* English: label | colon | value */}
-                    <td style={{ padding: '2px 0', width: '50%' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', lineHeight: 1.9 }}>
-                        <span style={{ width: 72, color: '#666', fontWeight: 600 }}>{row.enLabel}</span>
-                        <span style={{ color: '#333', marginRight: 4 }}>:</span>
-                        <span style={{ color: '#111', fontWeight: 700 }}>{row.enVal}</span>
+                    <td style={{ padding: '3px 0', width: '50%' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', fontSize: 12.5 }}>
+                        <span style={{ width: 80, color: TS, fontWeight: 700 }}>{row.enLabel}</span>
+                        <span style={{ color: TM, marginRight: 6 }}>:</span>
+                        <span style={{ color: TD, fontWeight: 800 }}>{row.enVal}</span>
                       </div>
                     </td>
-                    {/* Arabic: value | colon | label (RTL order visually) */}
-                    <td style={{ padding: '2px 0', width: '50%' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', lineHeight: 1.9, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
-                        <span style={{ color: '#111', fontWeight: 700 }}>{row.arVal}</span>
-                        <span style={{ color: '#333', margin: '0 4px' }}>:</span>
-                        <span style={{ color: '#666', fontWeight: 600 }}>{row.arLabel}</span>
+                    <td style={{ padding: '3px 0', width: '50%' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', fontSize: 12.5, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
+                        <span style={{ color: TD, fontWeight: 800 }}>{row.arVal}</span>
+                        <span style={{ color: TM, margin: '0 6px' }}>:</span>
+                        <span style={{ color: TS, fontWeight: 700 }}>{row.arLabel}</span>
                       </div>
                     </td>
                   </tr>
@@ -114,33 +114,32 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
             </table>
           </div>
 
-          <Dash my={4} />
+          <div style={{ borderTop: '1.5px solid #ddd', margin: '0 28px 0' }} />
 
           {/* ── ITEMS TABLE ── */}
-          <div style={{ padding: '0 22px' }}>
-            {/* Table header */}
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div style={{ padding: '12px 28px 0' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', border: `1px solid #ccc` }}>
               <thead>
                 <tr style={{ background: accent }}>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'left', width: 28, borderRight: '1px solid rgba(255,255,255,0.3)' }}>#</th>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.3)' }}>DESCRIPTION / الوصف</th>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'center', width: 40, borderRight: '1px solid rgba(255,255,255,0.3)' }}>QTY</th>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 72, borderRight: '1px solid rgba(255,255,255,0.3)' }}>UNIT PRICE</th>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 50, borderRight: '1px solid rgba(255,255,255,0.3)' }}>DIS</th>
-                  <th style={{ padding: '8px 10px', fontSize: 10, fontWeight: 800, color: 'white', textAlign: 'right', width: 80 }}>AMOUNT</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 30, borderRight: '1px solid rgba(255,255,255,0.3)' }}>#</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.3)' }}>DESCRIPTION / الوصف</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 44, borderRight: '1px solid rgba(255,255,255,0.3)' }}>QTY</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 80, borderRight: '1px solid rgba(255,255,255,0.3)' }}>UNIT PRICE</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 52, borderRight: '1px solid rgba(255,255,255,0.3)' }}>DIS</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88 }}>AMOUNT</th>
                 </tr>
               </thead>
               <tbody>
                 {lastSale.items.map((item, i) => {
                   const lineTotal = item.unit_price * item.quantity - (item.discount || 0);
                   return (
-                    <tr key={i} style={{ borderBottom: '1px solid #e0e0e0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
-                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#888', fontWeight: 600, borderRight: '1px solid #e0e0e0', textAlign: 'center' }}>{i + 1}</td>
-                      <td style={{ padding: '9px 10px', fontSize: 12.5, fontWeight: 700, color: '#111', borderRight: '1px solid #e0e0e0' }}>{getItemName(item)}</td>
-                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'center', borderRight: '1px solid #e0e0e0' }}>{item.quantity}</td>
-                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'right', borderRight: '1px solid #e0e0e0' }}>{fmt(item.unit_price)}</td>
-                      <td style={{ padding: '9px 10px', fontSize: 12, color: '#444', textAlign: 'right', borderRight: '1px solid #e0e0e0' }}>{fmt(item.discount || 0)}</td>
-                      <td style={{ padding: '9px 10px', fontSize: 12.5, fontWeight: 800, color: '#111', textAlign: 'right' }}>{fmt(lineTotal)}</td>
+                    <tr key={i} style={{ borderBottom: '1px solid #ccc', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, borderRight: '1px solid #ccc', textAlign: 'center' }}>{i + 1}</td>
+                      <td style={{ padding: '10px', fontSize: 12.5, fontWeight: 700, color: TD, borderRight: '1px solid #ccc' }}>{getItemName(item)}</td>
+                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'center', borderRight: '1px solid #ccc' }}>{item.quantity}</td>
+                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.unit_price)}</td>
+                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.discount || 0)}</td>
+                      <td style={{ padding: '10px', fontSize: 13, fontWeight: 900, color: TD, textAlign: 'right' }}>{fmt(lineTotal)}</td>
                     </tr>
                   );
                 })}
@@ -148,71 +147,64 @@ export default function InvoiceModal({ lastSale, themeColor, cfg, user, currency
             </table>
           </div>
 
-          <Dash my={8} />
-
           {/* ── TOTALS ── */}
-          <div style={{ padding: '0 22px 8px', display: 'flex', justifyContent: 'flex-end' }}>
-            <div style={{ minWidth: 260 }}>
-              {/* Subtotal */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0', color: '#555' }}>
-                <span style={{ fontWeight: 600 }}>Subtotal / المجموع الفرعي</span>
-                <span style={{ fontWeight: 700 }}>{cur} {fmt(subtotal)}</span>
-              </div>
-              {/* Discount */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0', color: '#555' }}>
-                <span style={{ fontWeight: 600 }}>Discount / الخصم</span>
-                <span style={{ fontWeight: 700 }}>{cur} {fmt(discount)}</span>
-              </div>
-              {/* Tax */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0', color: '#555' }}>
-                <span style={{ fontWeight: 600 }}>Tax / الضريبة</span>
-                <span style={{ fontWeight: 700 }}>{cur} {fmt(tax)}</span>
-              </div>
-
-              <Dash my={6} color={accent} />
-
-              {/* Total */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 10px', background: `${accent}15`, borderRadius: 8, border: `1.5px solid ${accent}40` }}>
-                <div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: accent, letterSpacing: '0.5px' }}>TOTAL VALUE</div>
-                  <div style={{ fontSize: 10, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif", direction: 'rtl' }}>إجمالي القيمة</div>
-                </div>
-                <div style={{ fontSize: 18, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
-              </div>
-            </div>
+          <div style={{ padding: '12px 28px 8px', display: 'flex', justifyContent: 'flex-end' }}>
+            <table style={{ minWidth: 280, borderCollapse: 'collapse' }}>
+              <tbody>
+                {[
+                  { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
+                  { label: 'Discount / الخصم',          val: fmt(discount) },
+                  { label: 'Tax / الضريبة',              val: fmt(tax) },
+                ].map(r => (
+                  <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
+                    <td style={{ padding: '5px 12px 5px 0', fontSize: 12.5, color: TM, fontWeight: 700, textAlign: 'left' }}>{r.label}</td>
+                    <td style={{ padding: '5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td colSpan={2} style={{ paddingTop: 8 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: `${accent}18`, border: `2px solid ${accent}`, borderRadius: 6 }}>
+                      <div>
+                        <div style={{ fontSize: 12, fontWeight: 800, color: accent, letterSpacing: '0.5px' }}>TOTAL VALUE</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: accent, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>إجمالي القيمة</div>
+                      </div>
+                      <div style={{ fontSize: 20, fontWeight: 900, color: accent }}>{cur} {fmt(total)}</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <Dash my={4} />
+          <div style={{ borderTop: '1.5px solid #ddd', margin: '4px 28px' }} />
 
-          {/* ── PAYMENT + SIGNATURE ROW ── */}
-          <div style={{ padding: '8px 22px 12px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, alignItems: 'flex-end' }}>
+          {/* ── PAYMENT + SIGNATURES ── */}
+          <div style={{ padding: '10px 28px 14px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, alignItems: 'flex-end' }}>
             <div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#888', textTransform: 'uppercase', marginBottom: 3 }}>Payment / الدفع</div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#111' }}>{lastSale.payment_method || 'Cash'}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: TS, textTransform: 'uppercase', marginBottom: 4 }}>Payment / الدفع</div>
+              <div style={{ fontSize: 14, fontWeight: 900, color: TD }}>{lastSale.payment_method || 'Cash'}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#888', marginBottom: 3 }}>Prepared By / الإعداد</div>
-              <div style={{ borderBottom: '1px solid #ccc', height: 24 }} />
-              <div style={{ fontSize: 10, color: '#aaa', marginTop: 2 }}>{user?.name || 'Admin'}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>Prepared By / الإعداد</div>
+              <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
+              <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>{user?.name || 'Admin'}</div>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#888', marginBottom: 3, direction: 'rtl' }}>ختم الشركة</div>
-              <div style={{ borderBottom: '1px solid #ccc', height: 24 }} />
-              <div style={{ fontSize: 10, color: '#aaa', marginTop: 2 }}>Company Stamp</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: TS, marginBottom: 4 }}>ختم الشركة</div>
+              <div style={{ borderBottom: '1.5px solid #999', height: 28 }} />
+              <div style={{ fontSize: 11, color: TM, fontWeight: 600, marginTop: 3 }}>Company Stamp</div>
             </div>
           </div>
 
-          <Dash my={4} />
+          <div style={{ borderTop: '1.5px solid #ddd', margin: '0 28px' }} />
 
           {/* ── FOOTER ── */}
-          <div style={{ padding: '8px 22px 16px', textAlign: 'center' }}>
-            <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Thank You! شكراً لك</div>
-            <div style={{ fontSize: 11, color: '#999', marginTop: 3 }}>We look forward to serving you again · نتطلع لخدمتك مجدداً</div>
-
-            {/* Barcode */}
-            <div style={{ marginTop: 12 }}>
-              <BarcodeDisplay value={invoiceNum} width={1.4} height={40} fontSize={9} />
-              <div style={{ fontSize: 10, color: '#bbb', marginTop: 2, letterSpacing: '0.5px' }}>
+          <div style={{ padding: '12px 28px 20px', textAlign: 'center' }}>
+            <div style={{ fontSize: 14, fontWeight: 900, color: accent }}>Thank You! شكراً لك</div>
+            <div style={{ fontSize: 12, color: TM, fontWeight: 600, marginTop: 4 }}>We look forward to serving you again · نتطلع لخدمتك مجدداً</div>
+            <div style={{ marginTop: 14 }}>
+              <BarcodeDisplay value={invoiceNum} width={1.6} height={44} fontSize={10} />
+              <div style={{ fontSize: 11, color: TS, fontWeight: 600, marginTop: 3, letterSpacing: '0.5px' }}>
                 INV-{lastSale.id}-{date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '')}
               </div>
             </div>
