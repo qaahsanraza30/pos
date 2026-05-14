@@ -50,7 +50,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
         <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm', justifyContent: 'space-between' }}>
 
           {/* ── HEADER ── */}
-          <div style={{ background: '#fff', padding: '20px 28px 14px', borderBottom: `3px solid ${accent}` }}>
+          <div style={{ background: '#fff', padding: '22px 28px 18px', borderBottom: `3px solid ${accent}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
 
               {/* Left: address info */}
@@ -61,13 +61,21 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 {vatNo   && <div style={{ fontSize: 11, color: TM, fontWeight: 600, lineHeight: 1.8 }}><span style={{ fontWeight: 800 }}>VAT:</span> {vatNo}</div>}
               </div>
 
-              {/* Center: shop names */}
-              <div style={{ flex: 1, textAlign: 'center' }}>
-                <div style={{ fontSize: 15, fontWeight: 900, color: TD, letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.3 }}>
+              {/* Center: shop names — bigger, better font */}
+              <div style={{ flex: 1.4, textAlign: 'center' }}>
+                <div style={{
+                  fontSize: 20, fontWeight: 900, color: TD,
+                  letterSpacing: '1.5px', textTransform: 'uppercase', lineHeight: 1.3,
+                  fontFamily: "'Georgia', 'Times New Roman', serif",
+                }}>
                   {shopName}
                 </div>
                 {shopNameAr && (
-                  <div style={{ fontSize: 14, fontWeight: 900, color: accent, marginTop: 4, fontFamily: "'Segoe UI', Tahoma, sans-serif", lineHeight: 1.3 }}>
+                  <div style={{
+                    fontSize: 18, fontWeight: 900, color: accent, marginTop: 8,
+                    fontFamily: "'Segoe UI', Tahoma, 'Arabic Typesetting', sans-serif",
+                    lineHeight: 1.5,
+                  }}>
                     {shopNameAr}
                   </div>
                 )}
@@ -75,10 +83,10 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
               {/* Right: logo — bigger */}
               <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
-                <div style={{ width: 110, height: 110 }}>
+                <div style={{ width: 140, height: 140 }}>
                   {bInfo.logoBase64
-                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 110, height: 110, objectFit: 'contain' }} />
-                    : <img src="/icon.png" alt="logo" style={{ width: 100, height: 100, objectFit: 'contain' }} />
+                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 140, height: 140, objectFit: 'contain' }} />
+                    : <img src="/icon.png" alt="logo" style={{ width: 130, height: 130, objectFit: 'contain' }} />
                   }
                 </div>
               </div>
