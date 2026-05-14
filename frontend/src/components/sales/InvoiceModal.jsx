@@ -28,6 +28,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const arDateStr = `${date.getDate()} ${arMonths[date.getMonth()]} ${date.getFullYear()}`;
   const arTimeStr = timeStr; // time stays same
   const arCashier = user?.name || 'المسؤول';
+
+  const getItemName = (item) =>
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
   const TD = '#111';   // dark text
