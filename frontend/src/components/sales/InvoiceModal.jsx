@@ -25,8 +25,13 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const timeStr    = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
   const arMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  const arDateStr = `${date.getDate()} ${arMonths[date.getMonth()]} ${date.getFullYear()}`;
-  const arTimeStr = timeStr; // time stays same
+
+  // Convert Western digits to Arabic-Indic digits
+  const toArNums = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+  const arDateStr = `${toArNums(date.getDate())} ${arMonths[date.getMonth()]} ${toArNums(date.getFullYear())}`;
+  const arTimeStr = toArNums(timeStr);
+  const arInvNum  = toArNums(lastSale.id);
   const arCashier = user?.name || 'المسؤول';
 
   const getItemName = (item) =>
@@ -92,7 +97,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
                 {[
-                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,   arLabel: 'رقم الفاتورة', arVal: `#${lastSale.id}` },
+                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,   arLabel: 'رقم الفاتورة', arVal: `#${arInvNum}` },
                   { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: arDateStr },
                   { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
                   { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashier },
