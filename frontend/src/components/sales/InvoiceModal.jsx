@@ -24,7 +24,10 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const dateStr    = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr    = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
-  const getItemName = (item) =>
+  const arMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const arDateStr = `${date.getDate()} ${arMonths[date.getMonth()]} ${date.getFullYear()}`;
+  const arTimeStr = timeStr; // time stays same
+  const arCashier = user?.name || 'المسؤول';
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
   const TD = '#111';   // dark text
@@ -88,9 +91,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               <tbody>
                 {[
                   { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,   arLabel: 'رقم الفاتورة', arVal: `#${lastSale.id}` },
-                  { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: dateStr },
-                  { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: timeStr },
-                  { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: user?.name || 'Admin' },
+                  { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: arDateStr },
+                  { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
+                  { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashier },
                   ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: lastSale.customer_name }] : []),
                 ].map(row => (
                   <tr key={row.enLabel}>
