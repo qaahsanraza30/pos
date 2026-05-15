@@ -196,12 +196,11 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 80, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
                     UNIT PRICE
                   </th>
-                  {hasItemDiscount && (
+                  {hasDiscount && (
                   <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 52, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
                     DIS
                   </th>
-                  )}
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88, background: accent }}>
+                  )}                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88, background: accent }}>
                     AMOUNT
                   </th>
                 </tr>
@@ -209,14 +208,20 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               <tbody>
                 {lastSale.items.map((item, i) => {
                   const lineTotal = item.unit_price * item.quantity - (item.discount || 0);
+                  // Per-item discount: use item.discount if set, else distribute sale-level discount proportionally
+                  const itemDis = Number(item.discount || 0) > 0
+                    ? Number(item.discount)
+                    : (discount > 0 && subtotal > 0)
+                      ? (item.unit_price * item.quantity / subtotal) * discount
+                      : 0;
                   return (
                     <tr key={i} style={{ borderBottom: '1px solid #ccc', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, borderRight: '1px solid #ccc', textAlign: 'center' }}>{i + 1}</td>
                       <td style={{ padding: '10px', fontSize: 12.5, fontWeight: 700, color: TD, borderRight: '1px solid #ccc' }}>{getItemName(item)}</td>
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'center', borderRight: '1px solid #ccc' }}>{item.quantity}</td>
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.unit_price)}</td>
-                      {hasItemDiscount && (
-                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.discount || 0)}</td>
+                      {hasDiscount && (
+                      <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(itemDis)}</td>
                       )}
                       <td style={{ padding: '10px', fontSize: 13, fontWeight: 900, color: TD, textAlign: 'right' }}>{fmt(lineTotal)}</td>
                     </tr>
@@ -233,6 +238,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 <tbody>
                   {[
                     { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
+                    ...(hasDiscount ? [{ label: 'Discount / الخصم', val: fmt(discount) }] : []),
                     { label: 'Tax / الضريبة',              val: fmt(tax) },
                   ].map(r => (
                     <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
@@ -240,19 +246,6 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                       <td style={{ padding: '5px 4px 5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
                     </tr>
                   ))}
-                  {hasDiscount && (
-                    <tr>
-                      <td colSpan={2} style={{ paddingTop: 6, paddingBottom: 4 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: '#fff3e0', border: '1.5px solid #fb923c', borderRadius: 6 }}>
-                          <div>
-                            <div style={{ fontSize: 11, fontWeight: 800, color: '#ea580c' }}>DISCOUNT APPLIED</div>
-                            <div style={{ fontSize: 10, fontWeight: 700, color: '#ea580c', fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>الخصم المطبق</div>
-                          </div>
-                          <div style={{ fontSize: 14, fontWeight: 900, color: '#ea580c' }}>- {cur} {fmt(discount)}</div>
-                        </div>
-                      </td>
-                    </tr>
-                  )}
                   <tr>
                     <td colSpan={2} style={{ paddingTop: 8 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: `${accent}18`, border: `1.5px solid ${accent}`, borderRadius: 6 }}>
