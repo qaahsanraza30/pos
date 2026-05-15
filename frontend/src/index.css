@@ -578,12 +578,13 @@ tbody tr:last-child td { border-bottom: none; }
   .print-area .card { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
   .print-area .card-header { margin-bottom: 10px !important; }
 
-  /* Force dark black for print */
-  .print-receipt * {
+  /* Force ALL colors to print exactly as shown on screen */
+  * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
-  /* Keep orange backgrounds but make text black */
+  /* Keep orange table header */
   .print-receipt table thead tr th {
     background: #f97316 !important;
     color: #fff !important;
@@ -592,7 +593,6 @@ tbody tr:last-child td { border-bottom: none; }
   @media (color-index: 0), (monochrome) {
     .print-receipt * { color: #000 !important; }
     .print-receipt table thead tr th { background: #000 !important; color: #fff !important; }
-    .print-receipt [style*="background"] { background: transparent !important; }
   }
 
   /* Remove icon background in print */
