@@ -35,6 +35,24 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const arInvNum  = toArNums(lastSale.id);
   const arCashier = user?.name || 'المسؤول';
 
+  // Transliterate common English names to Arabic
+  const toArabicName = (name) => {
+    if (!name) return 'المسؤول';
+    const map = {
+      'ahsan raza': 'أحسان رضا',
+      'ahsan': 'أحسان',
+      'raza': 'رضا',
+      'admin': 'المسؤول',
+      'administrator': 'المسؤول',
+    };
+    const lower = name.toLowerCase().trim();
+    if (map[lower]) return map[lower];
+    // Return original if no mapping found
+    return name;
+  };
+
+  const arCashierName = toArabicName(user?.name);
+
   const getItemName = (item) =>
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
@@ -133,7 +151,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   { enLabel: 'Invoice No', enVal: `#${invoiceDisplay}`,   arLabel: 'رقم الفاتورة', arVal: `#${toArNums(invoiceDisplay)}` },
                   { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: arDateStr },
                   { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
-                  { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashier },
+                  { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashierName },
                   ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: lastSale.customer_name }] : []),
                 ].map(row => (
                   <tr key={row.enLabel}>
@@ -204,7 +222,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
           {/* ── TOTALS ── */}
           <div style={{ padding: '12px 28px 8px', display: 'flex', justifyContent: 'flex-end' }}>
-            <div style={{ width: 300 }}>
+            <div style={{ width: 300, paddingRight: 8 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <tbody>
                   {[
@@ -214,7 +232,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   ].map(r => (
                     <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
                       <td style={{ padding: '5px 12px 5px 0', fontSize: 12.5, color: TM, fontWeight: 700, textAlign: 'left' }}>{r.label}</td>
-                      <td style={{ padding: '5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
+                      <td style={{ padding: '5px 4px 5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
                     </tr>
                   ))}
                   <tr>
