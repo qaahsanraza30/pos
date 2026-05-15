@@ -164,12 +164,24 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <table style={{ width: '100%', borderCollapse: 'collapse', border: `1px solid #ccc` }}>
               <thead>
                 <tr style={{ background: accent }}>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 30, borderRight: '1px solid rgba(255,255,255,0.3)' }}>#</th>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.3)' }}>DESCRIPTION / الوصف</th>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 44, borderRight: '1px solid rgba(255,255,255,0.3)' }}>QTY</th>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 80, borderRight: '1px solid rgba(255,255,255,0.3)' }}>UNIT PRICE</th>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 52, borderRight: '1px solid rgba(255,255,255,0.3)' }}>DIS</th>
-                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88 }}>AMOUNT</th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 30, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
+                    #
+                  </th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
+                    DESCRIPTION / الوصف
+                  </th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'center', width: 44, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
+                    QTY
+                  </th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 80, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
+                    UNIT PRICE
+                  </th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 52, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
+                    DIS
+                  </th>
+                  <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88, background: accent }}>
+                    AMOUNT
+                  </th>
                 </tr>
               </thead>
               <tbody>
