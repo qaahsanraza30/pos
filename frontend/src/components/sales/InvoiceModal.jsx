@@ -75,51 +75,53 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             {/* Top orange strip */}
             <div style={{ background: accent, height: 8 }} />
 
-            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'center', gap: 20 }}>
+            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
 
-              {/* Left: address info — labels bigger, data smaller */}
-              <div style={{ flex: 1, borderRight: `2px solid ${accent}40`, paddingRight: 20 }}>
+              {/* Left: address info */}
+              <div style={{ flex: 0.8, borderRight: `2px solid ${accent}40`, paddingRight: 14 }}>
                 {address && (
                   <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Address:</div>
-                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{address}</div>
+                    <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>Address:</div>
+                    <div style={{ fontSize: 10, color: '#333', fontWeight: 500 }}>{address}</div>
                   </div>
                 )}
                 {phone && (
                   <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Phone:</div>
-                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{phone}</div>
+                    <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>Phone:</div>
+                    <div style={{ fontSize: 10, color: '#333', fontWeight: 500 }}>{phone}</div>
                   </div>
                 )}
                 {email && (
                   <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Email:</div>
-                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{email}</div>
+                    <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>Email:</div>
+                    <div style={{ fontSize: 10, color: '#333', fontWeight: 500 }}>{email}</div>
                   </div>
                 )}
                 {vatNo && (
                   <div style={{ lineHeight: 1.9 }}>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>VAT:</div>
-                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{vatNo}</div>
+                    <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>VAT:</div>
+                    <div style={{ fontSize: 10, color: '#333', fontWeight: 500 }}>{vatNo}</div>
                   </div>
                 )}
               </div>
 
-              {/* Center: shop names */}
-              <div style={{ flex: 1.6, textAlign: 'center', padding: '0 10px' }}>
+              {/* Center: shop names — bigger, dominant */}
+              <div style={{ flex: 2.4, textAlign: 'center', padding: '0 8px' }}>
                 <div style={{
-                  fontSize: 22, fontWeight: 900, color: '#111',
-                  letterSpacing: '2px', textTransform: 'uppercase', lineHeight: 1.25,
+                  fontSize: 28, fontWeight: 900, color: '#111',
+                  letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.2,
                   fontFamily: "'Georgia', 'Times New Roman', serif",
+                  wordBreak: 'break-word',
                 }}>
                   {shopName}
                 </div>
                 <div style={{ width: 60, height: 3, background: accent, margin: '8px auto', borderRadius: 2 }} />
                 {shopNameAr && (
                   <div style={{
-                    fontSize: 19, fontWeight: 900, color: accent,
-                    fontFamily: "'Segoe UI', Tahoma, 'Arabic Typesetting', sans-serif",
-                    lineHeight: 1.5,
+                    fontSize: 22, fontWeight: 700, color: accent,
+                    fontFamily: "'Amiri', 'Scheherazade New', 'Arabic Typesetting', 'Traditional Arabic', 'Segoe UI', Tahoma, sans-serif",
+                    fontStyle: 'italic',
+                    lineHeight: 1.6,
                   }}>
                     {shopNameAr}
                   </div>
@@ -127,7 +129,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </div>
 
               {/* Right: logo */}
-              <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}40`, paddingLeft: 20 }}>
+              <div style={{ flex: 0.8, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}40`, paddingLeft: 14 }}>
                 <div style={{ width: 200, height: 200 }}>
                   {bInfo.logoBase64
                     ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 200, height: 200, objectFit: 'contain' }} />
