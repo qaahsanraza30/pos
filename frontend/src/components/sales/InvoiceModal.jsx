@@ -88,10 +88,10 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
               {/* Right: logo */}
               <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}30`, paddingLeft: 20 }}>
-                <div style={{ width: 150, height: 150 }}>
+                <div style={{ width: 200, height: 200 }}>
                   {bInfo.logoBase64
-                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 150, height: 150, objectFit: 'contain' }} />
-                    : <img src="/icon.png" alt="logo" style={{ width: 140, height: 140, objectFit: 'contain' }} />
+                    ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 200, height: 200, objectFit: 'contain' }} />
+                    : <img src="/icon.png" alt="logo" style={{ width: 190, height: 190, objectFit: 'contain' }} />
                   }
                 </div>
               </div>
