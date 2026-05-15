@@ -582,11 +582,6 @@ tbody tr:last-child td { border-bottom: none; }
   .print-receipt * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    color: #000 !important;
-  }
-  .print-receipt [style*="color: #f97316"],
-  .print-receipt [style*="color: rgb(249, 115, 22)"] {
-    color: #000 !important;
   }
   /* Keep orange backgrounds but make text black */
   .print-receipt table thead tr th {
