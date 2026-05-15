@@ -585,7 +585,7 @@ tbody tr:last-child td { border-bottom: none; }
   }
   /* Keep orange backgrounds but make text black */
   .print-receipt table thead tr th {
-    background: #000 !important;
+    background: #f97316 !important;
     color: #fff !important;
   }
   /* When user prints in B&W/Grayscale mode, force all colors to black */
