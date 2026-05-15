@@ -588,6 +588,12 @@ tbody tr:last-child td { border-bottom: none; }
     background: #000 !important;
     color: #fff !important;
   }
+  /* When user prints in B&W/Grayscale mode, force all colors to black */
+  @media (color-index: 0), (monochrome) {
+    .print-receipt * { color: #000 !important; }
+    .print-receipt table thead tr th { background: #000 !important; color: #fff !important; }
+    .print-receipt [style*="background"] { background: transparent !important; }
+  }
 
   /* Remove icon background in print */
   #receipt-logo { background: none !important; mix-blend-mode: multiply !important; }

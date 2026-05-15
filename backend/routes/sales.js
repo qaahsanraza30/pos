@@ -18,7 +18,7 @@ const cfg = (biz) => {
   }
 };
 
-// Daily invoice number — count of today's sales for this user + 1
+// Daily invoice number — count of today's sales for this user (including current)
 router.get('/daily-invoice-number', async (req, res) => {
   try {
     const uid = req.user.id;
@@ -28,7 +28,8 @@ router.get('/daily-invoice-number', async (req, res) => {
       `SELECT COUNT(*) as c FROM ${salesTbl} WHERE user_id=$1 AND created_at::date=$2`,
       [uid, today]
     )).rows[0];
-    res.json({ invoiceNumber: parseInt(r.c) + 1, date: today });
+    // Sale already created, so current count IS the invoice number
+    res.json({ invoiceNumber: parseInt(r.c), date: today });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
