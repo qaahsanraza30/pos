@@ -75,10 +75,10 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             {/* Top orange strip */}
             <div style={{ background: accent, height: 8 }} />
 
-            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'stretch', gap: 12 }}>
 
               {/* Left: address info */}
-              <div style={{ flex: 0.8, borderRight: `2px solid ${accent}40`, paddingRight: 14 }}>
+              <div style={{ flex: 0.8, borderRight: `2px solid ${accent}40`, paddingRight: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 {address && (
                   <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
                     <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>Address:</div>
@@ -106,7 +106,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </div>
 
               {/* Center: shop names — bigger, dominant */}
-              <div style={{ flex: 2.4, textAlign: 'center', padding: '0 8px' }}>
+              <div style={{ flex: 2.4, textAlign: 'center', padding: '0 8px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <div style={{
                   fontSize: 28, fontWeight: 900, color: '#111',
                   letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.2,
@@ -115,21 +115,23 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 }}>
                   {shopName}
                 </div>
-                <div style={{ width: 60, height: 3, background: accent, margin: '8px auto', borderRadius: 2 }} />
                 {shopNameAr && (
-                  <div style={{
-                    fontSize: 22, fontWeight: 700, color: accent,
-                    fontFamily: "'Amiri', 'Scheherazade New', 'Arabic Typesetting', 'Traditional Arabic', 'Segoe UI', Tahoma, sans-serif",
-                    fontStyle: 'italic',
-                    lineHeight: 1.6,
-                  }}>
-                    {shopNameAr}
-                  </div>
+                  <>
+                    <div style={{ width: 60, height: 3, background: accent, margin: '8px auto', borderRadius: 2 }} />
+                    <div style={{
+                      fontSize: 22, fontWeight: 700, color: accent,
+                      fontFamily: "'Amiri', 'Scheherazade New', 'Arabic Typesetting', 'Traditional Arabic', 'Segoe UI', Tahoma, sans-serif",
+                      fontStyle: 'italic',
+                      lineHeight: 1.6,
+                    }}>
+                      {shopNameAr}
+                    </div>
+                  </>
                 )}
               </div>
 
               {/* Right: logo */}
-              <div style={{ flex: 0.8, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}40`, paddingLeft: 14 }}>
+              <div style={{ flex: 0.8, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', borderLeft: `2px solid ${accent}40`, paddingLeft: 14 }}>
                 <div style={{ width: 200, height: 200 }}>
                   {bInfo.logoBase64
                     ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 200, height: 200, objectFit: 'contain' }} />
