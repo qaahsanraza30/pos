@@ -75,7 +75,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             {/* Top orange strip */}
             <div style={{ background: accent, height: 8 }} />
 
-            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'stretch', gap: 12 }}>
+            <div style={{ padding: '12px 16px 12px', display: 'flex', alignItems: 'stretch', gap: 12 }}>
 
               {/* Left: address info */}
               <div style={{ flex: 0.8, borderRight: `2px solid ${accent}40`, paddingRight: 14, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -117,12 +117,12 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 </div>
                 {shopNameAr && (
                   <>
-                    <div style={{ width: 60, height: 3, background: accent, margin: '8px auto', borderRadius: 2 }} />
                     <div style={{
                       fontSize: 22, fontWeight: 700, color: accent,
                       fontFamily: "'Amiri', 'Scheherazade New', 'Arabic Typesetting', 'Traditional Arabic', 'Segoe UI', Tahoma, sans-serif",
                       fontStyle: 'italic',
                       lineHeight: 1.6,
+                      marginTop: 6,
                     }}>
                       {shopNameAr}
                     </div>
