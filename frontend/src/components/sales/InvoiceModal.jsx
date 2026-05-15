@@ -53,16 +53,36 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
           {/* ── HEADER ── */}
           <div style={{ background: '#fff', borderBottom: `4px solid ${accent}` }}>
             {/* Top orange strip */}
-            <div style={{ background: accent, height: 6 }} />
+            <div style={{ background: accent, height: 8 }} />
 
-            <div style={{ padding: '18px 28px 16px', display: 'flex', alignItems: 'center', gap: 20 }}>
+            <div style={{ padding: '20px 28px 18px', display: 'flex', alignItems: 'center', gap: 20 }}>
 
-              {/* Left: address info */}
-              <div style={{ flex: 1, borderRight: `2px solid ${accent}30`, paddingRight: 20 }}>
-                {address && <div style={{ fontSize: 11.5, color: '#222', fontWeight: 600, lineHeight: 2, display: 'flex', gap: 6 }}><span style={{ fontWeight: 900, color: accent, minWidth: 56 }}>Address:</span><span>{address}</span></div>}
-                {phone   && <div style={{ fontSize: 11.5, color: '#222', fontWeight: 600, lineHeight: 2, display: 'flex', gap: 6 }}><span style={{ fontWeight: 900, color: accent, minWidth: 56 }}>Phone:</span><span>{phone}</span></div>}
-                {email   && <div style={{ fontSize: 11.5, color: '#222', fontWeight: 600, lineHeight: 2, display: 'flex', gap: 6 }}><span style={{ fontWeight: 900, color: accent, minWidth: 56 }}>Email:</span><span>{email}</span></div>}
-                {vatNo   && <div style={{ fontSize: 11, color: '#444', fontWeight: 600, lineHeight: 2, display: 'flex', gap: 6 }}><span style={{ fontWeight: 900, color: accent, minWidth: 56 }}>VAT:</span><span>{vatNo}</span></div>}
+              {/* Left: address info — labels bigger, data smaller */}
+              <div style={{ flex: 1, borderRight: `2px solid ${accent}40`, paddingRight: 20 }}>
+                {address && (
+                  <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
+                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Address:</div>
+                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{address}</div>
+                  </div>
+                )}
+                {phone && (
+                  <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
+                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Phone:</div>
+                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{phone}</div>
+                  </div>
+                )}
+                {email && (
+                  <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
+                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>Email:</div>
+                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{email}</div>
+                  </div>
+                )}
+                {vatNo && (
+                  <div style={{ lineHeight: 1.9 }}>
+                    <div style={{ fontSize: 13, fontWeight: 900, color: accent }}>VAT:</div>
+                    <div style={{ fontSize: 11, color: '#333', fontWeight: 500 }}>{vatNo}</div>
+                  </div>
+                )}
               </div>
 
               {/* Center: shop names */}
@@ -71,7 +91,6 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   fontSize: 22, fontWeight: 900, color: '#111',
                   letterSpacing: '2px', textTransform: 'uppercase', lineHeight: 1.25,
                   fontFamily: "'Georgia', 'Times New Roman', serif",
-                  textShadow: '0 1px 2px rgba(0,0,0,0.08)',
                 }}>
                   {shopName}
                 </div>
@@ -88,7 +107,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </div>
 
               {/* Right: logo */}
-              <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}30`, paddingLeft: 20 }}>
+              <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', borderLeft: `2px solid ${accent}40`, paddingLeft: 20 }}>
                 <div style={{ width: 200, height: 200 }}>
                   {bInfo.logoBase64
                     ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 200, height: 200, objectFit: 'contain' }} />
@@ -120,16 +139,16 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   <tr key={row.enLabel}>
                     <td style={{ padding: '3px 0', width: '50%' }}>
                       <div style={{ display: 'flex', alignItems: 'center', fontSize: 12.5 }}>
-                        <span style={{ width: 80, color: TS, fontWeight: 700 }}>{row.enLabel}</span>
+                        <span style={{ width: 80, color: accent, fontWeight: 900, fontSize: 13 }}>{row.enLabel}</span>
                         <span style={{ color: TM, marginRight: 6 }}>:</span>
-                        <span style={{ color: TD, fontWeight: 800 }}>{row.enVal}</span>
+                        <span style={{ color: TD, fontWeight: 500, fontSize: 12 }}>{row.enVal}</span>
                       </div>
                     </td>
                     <td style={{ padding: '3px 0', width: '50%' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', fontSize: 12.5, fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>
-                        <span style={{ color: TD, fontWeight: 800 }}>{row.arVal}</span>
+                        <span style={{ color: TD, fontWeight: 500, fontSize: 12 }}>{row.arVal}</span>
                         <span style={{ color: TM, margin: '0 6px' }}>:</span>
-                        <span style={{ color: TS, fontWeight: 700 }}>{row.arLabel}</span>
+                        <span style={{ color: accent, fontWeight: 900, fontSize: 13 }}>{row.arLabel}</span>
                       </div>
                     </td>
                   </tr>
