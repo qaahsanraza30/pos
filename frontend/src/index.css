@@ -584,12 +584,16 @@ tbody tr:last-child td { border-bottom: none; }
     print-color-adjust: exact !important;
     color-adjust: exact !important;
   }
-  /* Keep orange table header */
+  /* Force orange table header */
+  .print-receipt table thead tr,
   .print-receipt table thead tr th {
+    background-color: #f97316 !important;
     background: #f97316 !important;
     color: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  /* When user prints in B&W/Grayscale mode, force all colors to black */
+  /* When user prints in B&W/Grayscale mode */
   @media (color-index: 0), (monochrome) {
     .print-receipt * { color: #000 !important; }
     .print-receipt table thead tr th { background: #000 !important; color: #fff !important; }
