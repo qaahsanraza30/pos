@@ -44,8 +44,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const F  = "'Segoe UI', Arial, sans-serif";
 
   return (
-    <div className="modal-overlay" style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', padding: '0', alignItems: 'stretch', overflow: 'hidden' }}>
-      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', height: '100vh', margin: '0 auto', boxShadow: '0 32px 80px rgba(0,0,0,0.5)' }}>
+    <div className="modal-overlay invoice-overlay" style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', padding: '0', alignItems: 'stretch', overflow: 'hidden', display: 'flex' }}>
+      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
 
         {/* ══ RECEIPT PAPER — scrollable ══ */}
         <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm', justifyContent: 'space-between' }}>
@@ -275,7 +275,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
         </div>
 
         {/* ══ BUTTONS — BOTTOM ══ */}
-        <div className="print-hide" style={{ background: '#1a1d23', padding: '10px 16px', display: 'flex', gap: 10, flexShrink: 0 }}>
+        <div className="print-hide" style={{ background: '#1a1d23', padding: '10px 16px', display: 'flex', gap: 10, flexShrink: 0, position: 'sticky', bottom: 0, zIndex: 10 }}>
           <button onClick={onClose} style={{ flex: 1, padding: '10px', borderRadius: 9, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.6)', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
             Close
           </button>
