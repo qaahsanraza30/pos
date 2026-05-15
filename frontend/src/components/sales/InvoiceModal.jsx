@@ -17,6 +17,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
   const subtotal   = lastSale.items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
   const discount   = Number(lastSale.discount || 0);
+  const hasDiscount = discount > 0 || lastSale.items.some(i => Number(i.discount || 0) > 0);
   const tax        = Number(lastSale.tax || 0);
   const total      = Number(lastSale.total || 0);
   const invoiceNum    = String(lastSale.dailyInvoiceNumber || lastSale.id).padStart(4, '0');
@@ -194,9 +195,11 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 80, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
                     UNIT PRICE
                   </th>
+                  {hasDiscount && (
                   <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 52, borderRight: '1px solid rgba(255,255,255,0.3)', background: accent }}>
                     DIS
                   </th>
+                  )}
                   <th style={{ padding: '9px 10px', fontSize: 11, fontWeight: 800, color: 'white', textAlign: 'right', width: 88, background: accent }}>
                     AMOUNT
                   </th>
@@ -211,7 +214,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                       <td style={{ padding: '10px', fontSize: 12.5, fontWeight: 700, color: TD, borderRight: '1px solid #ccc' }}>{getItemName(item)}</td>
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'center', borderRight: '1px solid #ccc' }}>{item.quantity}</td>
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.unit_price)}</td>
+                      {hasDiscount && (
                       <td style={{ padding: '10px', fontSize: 12.5, color: TD, fontWeight: 700, textAlign: 'right', borderRight: '1px solid #ccc' }}>{fmt(item.discount || 0)}</td>
+                      )}
                       <td style={{ padding: '10px', fontSize: 13, fontWeight: 900, color: TD, textAlign: 'right' }}>{fmt(lineTotal)}</td>
                     </tr>
                   );
@@ -227,7 +232,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 <tbody>
                   {[
                     { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
-                    { label: 'Discount / الخصم',          val: fmt(discount) },
+                    ...(hasDiscount ? [{ label: 'Discount / الخصم', val: fmt(discount) }] : []),
                     { label: 'Tax / الضريبة',              val: fmt(tax) },
                   ].map(r => (
                     <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
