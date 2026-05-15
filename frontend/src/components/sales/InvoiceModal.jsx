@@ -19,7 +19,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const discount   = Number(lastSale.discount || 0);
   const tax        = Number(lastSale.tax || 0);
   const total      = Number(lastSale.total || 0);
-  const invoiceNum = String(lastSale.id).padStart(7, '0');
+  const invoiceNum    = String(lastSale.dailyInvoiceNumber || lastSale.id).padStart(4, '0');
+  const invoiceDisplay = lastSale.dailyInvoiceNumber || lastSale.id;
   const date       = new Date(lastSale.created_at || Date.now());
   const dateStr    = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   const timeStr    = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -110,7 +111,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
                 {[
-                  { enLabel: 'Invoice No', enVal: `#${lastSale.id}`,   arLabel: 'رقم الفاتورة', arVal: `#${arInvNum}` },
+                  { enLabel: 'Invoice No', enVal: `#${invoiceDisplay}`,   arLabel: 'رقم الفاتورة', arVal: `#${toArNums(invoiceDisplay)}` },
                   { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: arDateStr },
                   { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
                   { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashier },
@@ -234,7 +235,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               <div style={{ marginTop: 14 }}>
                 <BarcodeDisplay value={invoiceNum} width={1.6} height={44} fontSize={10} />
                 <div style={{ fontSize: 11, color: TS, fontWeight: 600, marginTop: 3, letterSpacing: '0.5px' }}>
-                  INV-{lastSale.id}-{date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '')}
+                  INV-{invoiceDisplay}-{date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '')}
                 </div>
               </div>
             </div>

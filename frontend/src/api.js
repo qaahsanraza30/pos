@@ -33,6 +33,7 @@ export const salesAPI = {
   create: (data) => api.post('/sales', data),
   delete: (id) => api.delete(`/sales/${id}`),
   getToday: () => api.get('/sales/stats/today'),
+  getDailyInvoiceNumber: () => api.get('/sales/daily-invoice-number'),
 };
 
 export const reportsAPI = {

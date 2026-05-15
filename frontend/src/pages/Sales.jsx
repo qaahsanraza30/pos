@@ -162,7 +162,13 @@ export default function Sales({ user }) {
     if (!cart.length) return toast.error('Cart is empty');
     try {
       const res = await salesAPI.create({ customer_name: customerName, items: cart, discount: discountAmt, tax: taxAmt, payment_method: paymentMethod });
-      setLastSale({ id: res.data.id, customer_name: customerName, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, date: new Date().toLocaleString() });
+      // Get daily invoice number for this user
+      let dailyNum = 1;
+      try {
+        const dinRes = await salesAPI.getDailyInvoiceNumber();
+        dailyNum = dinRes.data.invoiceNumber;
+      } catch (_) {}
+      setLastSale({ id: res.data.id, dailyInvoiceNumber: dailyNum, customer_name: customerName, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, date: new Date().toLocaleString(), created_at: new Date().toISOString() });
       setCart([]); setCustomerName(''); setDiscount(0); setTaxRate(0);
       tyresAPI.getAll().then(r => setItems(Array.isArray(r.data) ? r.data : []));
       sparePartsAPI.getAll().then(r => setSpareParts(Array.isArray(r.data) ? r.data : []));

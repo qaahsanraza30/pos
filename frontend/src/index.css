@@ -578,8 +578,21 @@ tbody tr:last-child td { border-bottom: none; }
   .print-area .card { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
   .print-area .card-header { margin-bottom: 10px !important; }
 
-  /* Gradient cards — keep colors */
-  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* Force dark black for print */
+  .print-receipt * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color: #000 !important;
+  }
+  .print-receipt [style*="color: #f97316"],
+  .print-receipt [style*="color: rgb(249, 115, 22)"] {
+    color: #000 !important;
+  }
+  /* Keep orange backgrounds but make text black */
+  .print-receipt table thead tr th {
+    background: #000 !important;
+    color: #fff !important;
+  }
 
   /* Remove icon background in print */
   #receipt-logo { background: none !important; mix-blend-mode: multiply !important; }

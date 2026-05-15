@@ -18,6 +18,20 @@ const cfg = (biz) => {
   }
 };
 
+// Daily invoice number — count of today's sales for this user + 1
+router.get('/daily-invoice-number', async (req, res) => {
+  try {
+    const uid = req.user.id;
+    const { salesTbl } = cfg(req.user.business_type);
+    const today = new Date().toISOString().split('T')[0];
+    const r = (await pool.query(
+      `SELECT COUNT(*) as c FROM ${salesTbl} WHERE user_id=$1 AND created_at::date=$2`,
+      [uid, today]
+    )).rows[0];
+    res.json({ invoiceNumber: parseInt(r.c) + 1, date: today });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 router.get('/stats/today', async (req, res) => {
   try {
     const uid = req.user.id;
