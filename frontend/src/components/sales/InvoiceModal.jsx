@@ -78,7 +78,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <div style={{ padding: '12px 8px 12px', display: 'flex', alignItems: 'stretch', gap: 4 }}>
 
               {/* Left: address info */}
-              <div style={{ flex: 0.8, borderRight: `2px solid ${accent}40`, paddingRight: 8, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ flex: 1.1, borderRight: `2px solid ${accent}40`, paddingRight: 8, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 {address && (
                   <div style={{ lineHeight: 1.9, marginBottom: 2 }}>
                     <div style={{ fontSize: 12, fontWeight: 900, color: accent }}>Address:</div>
