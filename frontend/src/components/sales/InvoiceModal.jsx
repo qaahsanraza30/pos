@@ -233,7 +233,6 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 <tbody>
                   {[
                     { label: 'Subtotal / المجموع الفرعي', val: fmt(subtotal) },
-                    ...(hasDiscount ? [{ label: 'Discount / الخصم', val: fmt(discount) }] : []),
                     { label: 'Tax / الضريبة',              val: fmt(tax) },
                   ].map(r => (
                     <tr key={r.label} style={{ borderBottom: '1px solid #e8e8e8' }}>
@@ -241,6 +240,19 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                       <td style={{ padding: '5px 4px 5px 0', fontSize: 12.5, color: TD, fontWeight: 800, textAlign: 'right', minWidth: 90 }}>{cur} {r.val}</td>
                     </tr>
                   ))}
+                  {hasDiscount && (
+                    <tr>
+                      <td colSpan={2} style={{ paddingTop: 6, paddingBottom: 4 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: '#fff3e0', border: '1.5px solid #fb923c', borderRadius: 6 }}>
+                          <div>
+                            <div style={{ fontSize: 11, fontWeight: 800, color: '#ea580c' }}>DISCOUNT APPLIED</div>
+                            <div style={{ fontSize: 10, fontWeight: 700, color: '#ea580c', fontFamily: "'Segoe UI', Tahoma, sans-serif" }}>الخصم المطبق</div>
+                          </div>
+                          <div style={{ fontSize: 14, fontWeight: 900, color: '#ea580c' }}>- {cur} {fmt(discount)}</div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
                   <tr>
                     <td colSpan={2} style={{ paddingTop: 8 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 10px', background: `${accent}18`, border: `1.5px solid ${accent}`, borderRadius: 6 }}>
