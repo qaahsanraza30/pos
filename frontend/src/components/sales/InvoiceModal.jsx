@@ -44,11 +44,11 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const F  = "'Segoe UI', Arial, sans-serif";
 
   return (
-    <div className="modal-overlay" style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', padding: '12px', alignItems: 'center' }}>
-      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', maxHeight: '95vh', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
+    <div className="modal-overlay" style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', padding: '12px', alignItems: 'flex-start', overflowY: 'auto' }}>
+      <div style={{ width: '100%', maxWidth: 520, display: 'flex', flexDirection: 'column', borderRadius: 12, boxShadow: '0 32px 80px rgba(0,0,0,0.5)', overflow: 'hidden', margin: 'auto' }}>
 
         {/* ══ RECEIPT PAPER ══ */}
-        <div className="print-receipt" style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm', justifyContent: 'space-between' }}>
+        <div className="print-receipt" style={{ background: '#fff', fontFamily: F, display: 'flex', flexDirection: 'column', minHeight: '297mm', justifyContent: 'space-between' }}>
 
           {/* ── HEADER ── */}
           <div style={{ background: '#fff', borderBottom: `4px solid ${accent}` }}>
