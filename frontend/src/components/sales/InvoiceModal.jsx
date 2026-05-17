@@ -147,7 +147,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               <div style={{ flex: 2.4, textAlign: 'center', padding: '0 4px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <div style={{
                   fontSize: 28, fontWeight: 900, color: '#111',
-                  letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.2,
+                  letterSpacing: '0.5px', lineHeight: 1.2,
                   fontFamily: "'Georgia', 'Times New Roman', serif",
                   wordBreak: 'break-word',
                 }}>
@@ -156,11 +156,11 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 {shopNameAr && (
                   <>
                     <div style={{
-                      fontSize: 22, fontWeight: 700, color: accent,
-                      fontFamily: "'Amiri', 'Scheherazade New', 'Arabic Typesetting', 'Traditional Arabic', 'Segoe UI', Tahoma, sans-serif",
-                      fontStyle: 'italic',
-                      lineHeight: 1.6,
+                      fontSize: 23, fontWeight: 700, color: accent,
+                      fontFamily: "'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Segoe UI', Tahoma, sans-serif",
+                      lineHeight: 1.7,
                       marginTop: 6,
+                      direction: 'rtl',
                     }}>
                       {shopNameAr}
                     </div>
