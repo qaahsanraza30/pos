@@ -8,7 +8,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const accent = themeColor || '#f97316';
   const bInfo  = (() => { try { return JSON.parse(localStorage.getItem('business_print_info') || '{}'); } catch { return {}; } })();
 
-  const shopName   = user?.business_name || bInfo.businessName || 'YOUR SHOP';
+  const shopName   = bInfo.businessName || user?.business_name || 'YOUR SHOP';
   const shopNameAr = bInfo.businessNameAr || '';
   const address    = bInfo.address || '';
   const phone      = bInfo.phone || '';
@@ -37,23 +37,39 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const arInvNum  = toArNums(lastSale.id);
   const arCashier = user?.name || 'المسؤول';
 
-  // Transliterate common English names to Arabic
+  // Transliterate English names to Arabic script
   const toArabicName = (name) => {
     if (!name) return 'المسؤول';
     const map = {
-      'ahsan raza': 'أحسان رضا',
-      'ahsan': 'أحسان',
-      'raza': 'رضا',
-      'admin': 'المسؤول',
-      'administrator': 'المسؤول',
+      'ahsan raza': 'أحسان رضا', 'ahsan': 'أحسان', 'raza': 'رضا',
+      'admin': 'المسؤول', 'administrator': 'المسؤول',
+      'muhammad': 'محمد', 'mohammed': 'محمد', 'mohammad': 'محمد', 'ahmed': 'أحمد',
+      'ali': 'علي', 'hassan': 'حسن', 'hussain': 'حسين', 'usman': 'عثمان',
+      'omar': 'عمر', 'umar': 'عمر', 'bilal': 'بلال', 'hamza': 'حمزة',
+      'zain': 'زين', 'zainab': 'زينب', 'fatima': 'فاطمة', 'ayesha': 'عائشة',
+      'aisha': 'عائشة', 'sara': 'سارة', 'sarah': 'سارة', 'maryam': 'مريم',
+      'mariam': 'مريم', 'khalid': 'خالد', 'tariq': 'طارق', 'imran': 'عمران',
+      'asad': 'أسد', 'faisal': 'فيصل', 'waleed': 'وليد', 'walid': 'وليد',
+      'salman': 'سلمان', 'adnan': 'عدنان', 'kamran': 'كامران', 'rizwan': 'رضوان',
+      'naeem': 'نعيم', 'nadeem': 'نديم', 'waseem': 'وسيم', 'wasim': 'وسيم',
+      'zahid': 'زاهد', 'shahid': 'شاهد', 'rashid': 'راشد', 'majid': 'ماجد',
+      'sajid': 'ساجد', 'waqar': 'وقار', 'babar': 'بابر', 'aamir': 'عامر',
+      'amir': 'أمير', 'shoaib': 'شعيب', 'sohail': 'سهيل', 'suhail': 'سهيل',
+      'junaid': 'جنيد', 'danish': 'دانش', 'kashif': 'كاشف', 'tahir': 'طاهر',
+      'zaheer': 'ظهير', 'nasir': 'ناصر', 'yasir': 'ياسر', 'umer': 'عمر',
     };
     const lower = name.toLowerCase().trim();
     if (map[lower]) return map[lower];
-    // Return original if no mapping found
+    // Try matching each word
+    const words = lower.split(/\s+/);
+    const translated = words.map(w => map[w] || w);
+    // If at least one word was translated, return the mix
+    if (translated.some((w, i) => w !== words[i])) return translated.join(' ');
     return name;
   };
 
   const arCashierName = toArabicName(user?.name);
+  const arCustomerName = lastSale.customer_name ? toArabicName(lastSale.customer_name) : '';
 
   const getItemName = (item) =>
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
@@ -158,7 +174,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   { enLabel: 'Date',       enVal: dateStr,              arLabel: 'التاريخ',      arVal: arDateStr },
                   { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
                   { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashierName },
-                  ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: lastSale.customer_name }] : []),
+                  ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: arCustomerName }] : []),
                 ].map(row => (
                   <tr key={row.enLabel}>
                     <td style={{ padding: '3px 0', width: '50%' }}>

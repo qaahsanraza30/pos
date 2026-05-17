@@ -120,6 +120,7 @@ export default function Settings() {
         </div>
         <div style={{ display:'grid', gridTemplateColumns: isMobile?'1fr':'1fr 1fr', gap:12 }}>
           {[
+          { key:'businessName',   label:'Shop Name (English)', Icon:MdBusiness,  placeholder:'e.g. AL-SAADA FOR TYRE TRADING' },
             { key:'businessNameAr', label:'اسم المتجر (Arabic)', Icon:MdBusiness,  placeholder:'e.g. متجر الإطارات' },
             { key:'addressAr',      label:'العنوان (Arabic)',     Icon:MdLocationOn, placeholder:'e.g. شارع الملك فهد' },
             { key:'address',        label:'Address (English)',    Icon:MdLocationOn, placeholder:'e.g. Shop #5, Main Market' },

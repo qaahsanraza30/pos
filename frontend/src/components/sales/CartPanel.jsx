@@ -1,12 +1,13 @@
 import { memo } from 'react';
 import { MdShoppingCart, MdClose, MdPerson, MdCheckCircle } from 'react-icons/md';
-import { FaMoneyBillWave, FaCreditCard, FaUniversity, FaHandHoldingUsd } from 'react-icons/fa';
+import { FaMoneyBillWave, FaCreditCard, FaUniversity, FaHandHoldingUsd, FaFileInvoiceDollar } from 'react-icons/fa';
 
 const PAY_METHODS = [
-  { label: 'Cash',          icon: FaMoneyBillWave,  color: '#10b981', bg: '#ecfdf5' },
-  { label: 'Card',          icon: FaCreditCard,     color: '#3b82f6', bg: '#eff6ff' },
-  { label: 'Bank Transfer', icon: FaUniversity,     color: '#8b5cf6', bg: '#f5f3ff' },
-  { label: 'Credit',        icon: FaHandHoldingUsd, color: '#f97316', bg: '#fff7ed' },
+  { label: 'Cash',          icon: FaMoneyBillWave,       color: '#10b981', bg: '#ecfdf5' },
+  { label: 'Card',          icon: FaCreditCard,          color: '#3b82f6', bg: '#eff6ff' },
+  { label: 'Bank Transfer', icon: FaUniversity,          color: '#8b5cf6', bg: '#f5f3ff' },
+  { label: 'Credit',        icon: FaHandHoldingUsd,      color: '#f97316', bg: '#fff7ed' },
+  { label: 'Cheque',        icon: FaFileInvoiceDollar,   color: '#0ea5e9', bg: '#f0f9ff' },
 ];
 
 const fmt = n => Number(n || 0).toFixed(2);
@@ -86,7 +87,7 @@ function CartPanel({ isMobile, themeColor, cart, customers, customerName, setCus
 
       <div style={{ marginBottom: 14 }}>
         <label style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Payment Method</label>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
           {PAY_METHODS.map(pm => {
             const PMIcon = pm.icon;
             const active = paymentMethod === pm.label;
