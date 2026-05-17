@@ -43,6 +43,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
     const map = {
       'ahsan raza': 'أحسان رضا', 'ahsan': 'أحسان', 'raza': 'رضا',
       'admin': 'المسؤول', 'administrator': 'المسؤول',
+      'awad': 'عوض', 'awad raza': 'عوض رضا',
       'muhammad': 'محمد', 'mohammed': 'محمد', 'mohammad': 'محمد', 'ahmed': 'أحمد',
       'ali': 'علي', 'hassan': 'حسن', 'hussain': 'حسين', 'usman': 'عثمان',
       'omar': 'عمر', 'umar': 'عمر', 'bilal': 'بلال', 'hamza': 'حمزة',
@@ -57,13 +58,34 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       'amir': 'أمير', 'shoaib': 'شعيب', 'sohail': 'سهيل', 'suhail': 'سهيل',
       'junaid': 'جنيد', 'danish': 'دانش', 'kashif': 'كاشف', 'tahir': 'طاهر',
       'zaheer': 'ظهير', 'nasir': 'ناصر', 'yasir': 'ياسر', 'umer': 'عمر',
+      'awais': 'أويس', 'owais': 'أويس', 'saad': 'سعد', 'saeed': 'سعيد',
+      'farhan': 'فرحان', 'furqan': 'فرقان', 'hasan': 'حسن', 'husnain': 'حسنين',
+      'zubair': 'زبير', 'zubayer': 'زبير', 'noman': 'نعمان', 'nouman': 'نعمان',
+      'rehan': 'ريحان', 'rayhan': 'ريحان', 'sufyan': 'سفيان', 'sufian': 'سفيان',
+      'talha': 'طلحة', 'taha': 'طه', 'ibrahim': 'إبراهيم', 'ismail': 'إسماعيل',
+      'yusuf': 'يوسف', 'yousef': 'يوسف', 'idrees': 'إدريس', 'idris': 'إدريس',
+      'luqman': 'لقمان', 'suleman': 'سليمان', 'sulaiman': 'سليمان',
+      'aqeel': 'عقيل', 'aqil': 'عقيل', 'asif': 'عاصف', 'arif': 'عارف',
+      'anwar': 'أنور', 'akbar': 'أكبر', 'akram': 'أكرم', 'aslam': 'أسلم',
+      'ghulam': 'غلام', 'habib': 'حبيب', 'haider': 'حيدر', 'hyder': 'حيدر',
+      'ijaz': 'إعجاز', 'iqbal': 'إقبال', 'irfan': 'عرفان', 'ishaq': 'إسحاق',
+      'jabir': 'جابر', 'javed': 'جاويد', 'jawad': 'جواد', 'kamal': 'كمال',
+      'latif': 'لطيف', 'liaqat': 'لياقت', 'mansoor': 'منصور', 'mubarak': 'مبارك',
+      'mudassar': 'مدثر', 'mujahid': 'مجاهد', 'munir': 'منير', 'murad': 'مراد',
+      'musab': 'مصعب', 'mustafa': 'مصطفى', 'muzammil': 'مزمل', 'nabil': 'نبيل',
+      'nawaz': 'نواز', 'nisar': 'نثار', 'noor': 'نور', 'nur': 'نور',
+      'pervez': 'پرويز', 'qasim': 'قاسم', 'raees': 'رئيس', 'raheel': 'راحيل',
+      'rahim': 'رحيم', 'ramzan': 'رمضان', 'rauf': 'رؤوف', 'sabir': 'صابر',
+      'sadiq': 'صادق', 'safdar': 'صفدر', 'saleem': 'سليم', 'salim': 'سليم',
+      'sarfraz': 'سرفراز', 'shafiq': 'شفيق', 'shakeel': 'شكيل', 'shaukat': 'شوكت',
+      'siraj': 'سراج', 'tanveer': 'تنوير', 'tanvir': 'تنوير', 'tayyab': 'طيب',
+      'wajid': 'واجد', 'wakeel': 'وكيل', 'zafar': 'ظفر', 'zaman': 'زمان',
     };
     const lower = name.toLowerCase().trim();
     if (map[lower]) return map[lower];
     // Try matching each word
     const words = lower.split(/\s+/);
     const translated = words.map(w => map[w] || w);
-    // If at least one word was translated, return the mix
     if (translated.some((w, i) => w !== words[i])) return translated.join(' ');
     return name;
   };
