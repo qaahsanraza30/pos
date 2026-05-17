@@ -156,7 +156,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 {shopNameAr && (
                   <>
                     <div style={{
-                      fontSize: 23, fontWeight: 700, color: accent,
+                      fontSize: 26, fontWeight: 800, color: accent,
                       fontFamily: "'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Segoe UI', Tahoma, sans-serif",
                       lineHeight: 1.7,
                       marginTop: 6,
