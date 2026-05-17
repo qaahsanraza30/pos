@@ -362,19 +362,24 @@ export default function Sales({ user }) {
 
               <div className="table-wrap">
                 <table>
-                  <thead><tr><th>Customer</th><th>Items</th><th>Total</th><th>Method</th><th>Date</th><th></th></tr></thead>
+                  <thead><tr><th>Customer</th><th>Items</th><th>Qty</th><th>Total</th><th>Method</th><th>Date</th><th></th></tr></thead>
                   <tbody>
                     {salesHistory.map(s => (
                       <tr key={s.id}>
                         <td style={{ fontWeight: 600 }}>{s.customer_name}</td>
                         <td style={{ fontSize: 12, color: '#6b7280', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.items_summary || '—'}</td>
+                        <td style={{ fontWeight: 700, textAlign: 'center' }}>
+                          <span style={{ background: '#f3f4f6', borderRadius: 6, padding: '2px 8px', fontSize: 12, color: '#374151' }}>
+                            {s.items ? s.items.reduce((sum, i) => sum + (i.quantity || 0), 0) : '—'}
+                          </span>
+                        </td>
                         <td style={{ fontWeight: 800, color: themeColor }}>{currency}{fmt(s.total)}</td>
                         <td style={{ fontSize: 12 }}>{s.payment_method}</td>
                         <td style={{ fontSize: 11, color: '#9ca3af' }}>{new Date(s.created_at).toLocaleDateString()}</td>
                         <td><button onClick={() => setDeleteConfirm(s.id)} className="btn btn-danger btn-sm"><MdDelete /></button></td>
                       </tr>
                     ))}
-                    {salesHistory.length === 0 && <tr><td colSpan={6} style={{ textAlign: 'center', color: '#9ca3af', padding: 24 }}>No sales yet</td></tr>}
+                    {salesHistory.length === 0 && <tr><td colSpan={7} style={{ textAlign: 'center', color: '#9ca3af', padding: 24 }}>No sales yet</td></tr>}
                   </tbody>
                 </table>
               </div>
