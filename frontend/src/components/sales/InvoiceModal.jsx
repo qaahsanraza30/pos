@@ -70,26 +70,26 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const rows = [...lastSale.items];
   while (rows.length < MIN_ROWS) rows.push(null);
 
-  // Shared th style — white bg, black text, orange border
+  // Shared th style — orange bg, white text like PDF
   const thStyle = (extra = {}) => ({
     padding: '7px 6px',
     textAlign: 'center',
     fontSize: 11,
     fontWeight: 800,
-    color: '#111',
-    background: '#ffffff',
-    borderRight: `1.5px solid ${accent}`,
+    color: '#fff',
+    backgroundColor: accent,
+    borderRight: `1.5px solid rgba(255,255,255,0.3)`,
     ...extra,
   });
 
   return (
     <div className="modal-overlay invoice-overlay"
       style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)', padding: 0, display: 'flex', alignItems: 'stretch' }}>
-      <div style={{ width: '100%', maxWidth: '100vw', display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden' }}>
+      <div style={{ width: '100%', maxWidth: 720, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
 
         {/* ══ RECEIPT PAPER ══ */}
         <div className="print-receipt"
-          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, maxWidth: 700, margin: '0 auto', width: '100%' }}>
+          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%' }}>
 
           {/* ── HEADER ── */}
           <div style={{ padding: '14px 20px 12px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1.5px solid #ccc' }}>
@@ -115,9 +115,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
               {bInfo.logoBase64
                 ? <img src={bInfo.logoBase64} alt="logo"
-                    style={{ width: 110, height: 110, objectFit: 'contain', display: 'block' }} />
+                    style={{ width: 130, height: 130, objectFit: 'contain', display: 'block' }} />
                 : <img src="/icon.png" alt="logo"
-                    style={{ width: 110, height: 110, objectFit: 'contain', display: 'block' }} />
+                    style={{ width: 130, height: 130, objectFit: 'contain', display: 'block' }} />
               }
             </div>
           </div>
