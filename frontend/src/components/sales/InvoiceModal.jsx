@@ -70,15 +70,15 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const rows = [...lastSale.items];
   while (rows.length < MIN_ROWS) rows.push(null);
 
-  // Shared th style — orange bg, white text like PDF
+  // Shared th style — white bg, black text like PDF (orange border)
   const thStyle = (extra = {}) => ({
     padding: '7px 6px',
     textAlign: 'center',
     fontSize: 11,
     fontWeight: 800,
-    color: '#fff',
-    backgroundColor: accent,
-    borderRight: `1.5px solid rgba(255,255,255,0.3)`,
+    color: '#111',
+    backgroundColor: '#ffffff',
+    borderRight: `1.5px solid ${accent}`,
     ...extra,
   });
 
@@ -89,7 +89,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
         {/* ══ RECEIPT PAPER ══ */}
         <div className="print-receipt"
-          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%' }}>
+          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%', display: 'flex', flexDirection: 'column' }}>
 
           {/* ── HEADER ── */}
           <div style={{ padding: '14px 20px 12px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1.5px solid #ccc' }}>
@@ -200,8 +200,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
           </div>
 
           {/* ── ITEMS TABLE ── */}
-          <div style={{ margin: '10px 20px 0' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}` }}>
+          <div style={{ margin: '10px 20px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, flex: 1, tableLayout: 'fixed' }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${accent}` }}>
                   <th style={thStyle({ width: 40 })}>
@@ -228,7 +228,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </thead>
               <tbody>
                 {rows.map((item, i) => (
-                  <tr key={i} style={{ borderBottom: '1px dashed #ccc', height: 30 }}>
+                  <tr key={i} style={{ borderBottom: '1px dashed #ccc', height: 36 }}>
                     <td style={{ padding: '4px 6px', fontSize: 12, fontWeight: 700, textAlign: 'center', borderRight: `1px solid ${accent}30`, fontFamily: SANS }}>
                       {item ? i + 1 : ''}
                     </td>
@@ -263,7 +263,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
           </div>
 
           {/* ── SIGNATURES ── */}
-          <div style={{ margin: '28px 20px 12px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24, textAlign: 'center' }}>
+          <div style={{ margin: '20px 20px 16px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24, textAlign: 'center' }}>
             {['Accountant', 'Salesman', 'Customer'].map(label => (
               <div key={label}>
                 <div style={{ borderBottom: '1.5px solid #555', height: 28, marginBottom: 6 }} />
@@ -272,7 +272,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             ))}
           </div>
 
-          <div style={{ paddingBottom: 16 }} />
+          <div style={{ paddingBottom: 8 }} />
         </div>
 
         {/* ══ BUTTONS ══ */}
