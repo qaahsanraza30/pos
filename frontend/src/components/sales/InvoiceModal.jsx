@@ -21,6 +21,8 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
 
   const toArabicName = (name) => {
     if (!name) return '';
+    // If already contains Arabic characters, return as-is
+    if (/[\u0600-\u06FF]/.test(name)) return name;
     const map = {
       'ahsan raza':'أحسان رضا','ahsan':'أحسان','raza':'رضا','admin':'المسؤول',
       'awad':'عوض','muhammad':'محمد','mohammed':'محمد','ahmed':'أحمد','ali':'علي',
@@ -34,7 +36,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       'farhan':'فرحان','zubair':'زبير','noman':'نعمان','rehan':'ريحان','sufyan':'سفيان',
       'talha':'طلحة','ibrahim':'إبراهيم','ismail':'إسماعيل','yusuf':'يوسف',
       'mustafa':'مصطفى','qasim':'قاسم','rahim':'رحيم','saleem':'سليم','siraj':'سراج',
-      'tanveer':'تنوير','wajid':'واجد','walk-in':'زبون عابر','noor':'نور',
+      'tanveer':'تنوير','wajid':'واجد','walk-in':'زبون عابر','noor':'نور','al':'ال',
     };
     const ph = {
       'sh':'ش','kh':'خ','gh':'غ','th':'ث','dh':'ذ','ss':'ص','dd':'ض','tt':'ط',
@@ -54,7 +56,12 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
     };
     const lower = name.toLowerCase().trim();
     if (map[lower]) return map[lower];
-    return lower.split(/\s+/).map(w => map[w] || phonetic(w)).join(' ');
+    // Skip common English non-name words
+    const skip = new Set(['of','the','and','for','&','mr','mrs','ms','dr']);
+    return lower.split(/\s+/).map(w => {
+      if (skip.has(w)) return '';
+      return map[w] || phonetic(w);
+    }).filter(Boolean).join(' ');
   };
 
   const getItemName = (item) =>
