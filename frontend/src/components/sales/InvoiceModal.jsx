@@ -61,9 +61,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const getItemName = (item) =>
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
-  const AR   = "'Noto Naskh Arabic','Amiri','Traditional Arabic',Tahoma,sans-serif";
-  const EN   = "'Georgia','Times New Roman',serif";
-  const SANS = "'Segoe UI',Arial,sans-serif";
+  const AR   = "'Segoe UI','Tahoma',sans-serif";
+  const EN   = "'Segoe UI','Tahoma',sans-serif";
+  const SANS = "'Segoe UI','Tahoma',sans-serif";
 
   const MIN_ROWS = 10;
   const rows = [...lastSale.items];
@@ -72,31 +72,27 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   // PDF-style meta row: "Name  :  ............  :  اللاسم"
   const MetaRow = ({ enLabel, enValue, arLabel, last = false }) => (
     <div style={{ display: 'flex', alignItems: 'center', marginBottom: last ? 0 : 10 }}>
-      {/* English label */}
-      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: SANS, minWidth: 80 }}>{enLabel}</span>
-      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
-      {/* Value or dots */}
-      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1 }}>
+      <span style={{ fontSize: 12, fontWeight: 800, fontFamily: SANS, minWidth: 80 }}>{enLabel}</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
+      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1, fontWeight: 700 }}>
         {enValue || '..............................'}
       </span>
-      {/* Arabic dots */}
-      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS }}>......</span>
-      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
-      {/* Arabic label */}
-      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: AR, direction: 'rtl', minWidth: 80, textAlign: 'right' }}>{arLabel}</span>
+      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS, fontWeight: 700 }}>......</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
+      <span style={{ fontSize: 12, fontWeight: 800, fontFamily: AR, direction: 'rtl', minWidth: 80, textAlign: 'right' }}>{arLabel}</span>
     </div>
   );
 
   const MetaRowRight = ({ enLabel, enValue, arLabel, last = false }) => (
     <div style={{ display: 'flex', alignItems: 'center', marginBottom: last ? 0 : 10 }}>
-      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: SANS, minWidth: 90 }}>{enLabel}</span>
-      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
-      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1 }}>
+      <span style={{ fontSize: 12, fontWeight: 800, fontFamily: SANS, minWidth: 90 }}>{enLabel}</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
+      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1, fontWeight: 700 }}>
         {enValue || '........................'}
       </span>
-      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS }}>......</span>
-      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
-      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: AR, direction: 'rtl', minWidth: 70, textAlign: 'right' }}>{arLabel}</span>
+      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS, fontWeight: 700 }}>......</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
+      <span style={{ fontSize: 12, fontWeight: 800, fontFamily: AR, direction: 'rtl', minWidth: 70, textAlign: 'right' }}>{arLabel}</span>
     </div>
   );
 
@@ -119,7 +115,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             {/* Center names */}
             <div style={{ flex: 2, textAlign: 'center' }}>
               <div style={{ fontSize: 18, fontWeight: 900, color: '#111', fontFamily: EN, lineHeight: 1.3 }}>{shopName}</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: '#111', fontFamily: AR, lineHeight: 1.6, direction: 'rtl', marginTop: 2 }}>{shopNameAr}</div>
+              <div style={{ fontSize: 20, fontWeight: 900, color: '#111', fontFamily: AR, lineHeight: 1.6, direction: 'rtl', marginTop: 2 }}>{shopNameAr}</div>
             </div>
             {/* Right logo */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
