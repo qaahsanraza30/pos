@@ -32,6 +32,7 @@ export default function Sales({ user }) {
   const [customers, setCustomers] = useState([]);
   const [cart, setCart] = useState([]);
   const [customerName, setCustomerName] = useState('');
+  const [carNumber, setCarNumber] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Cash');
   const [discount, setDiscount] = useState(0);
   const [taxRate, setTaxRate] = useState(0);
@@ -168,8 +169,8 @@ export default function Sales({ user }) {
         const dinRes = await salesAPI.getDailyInvoiceNumber();
         dailyNum = dinRes.data.invoiceNumber;
       } catch (_) {}
-      setLastSale({ id: res.data.id, dailyInvoiceNumber: dailyNum, customer_name: customerName, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, date: new Date().toLocaleString(), created_at: new Date().toISOString() });
-      setCart([]); setCustomerName(''); setDiscount(0); setTaxRate(0);
+      setLastSale({ id: res.data.id, dailyInvoiceNumber: dailyNum, customer_name: customerName, car_number: carNumber, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, date: new Date().toLocaleString(), created_at: new Date().toISOString() });
+      setCart([]); setCustomerName(''); setCarNumber(''); setDiscount(0); setTaxRate(0);
       tyresAPI.getAll().then(r => setItems(Array.isArray(r.data) ? r.data : []));
       sparePartsAPI.getAll().then(r => setSpareParts(Array.isArray(r.data) ? r.data : []));
       setHistPage(0);
@@ -203,11 +204,12 @@ export default function Sales({ user }) {
 
   const cartProps = useMemo(() => ({
     isMobile, themeColor, cart, customers, customerName, setCustomerName,
+    carNumber, setCarNumber,
     paymentMethod, setPaymentMethod, discount, setDiscount, taxRate, setTaxRate,
     subtotal, discountAmt, taxAmt, total, currency,
     updateQty, removeItem, handleCheckout,
     onClose: () => setShowCart(false),
-  }), [isMobile, themeColor, cart, customers, customerName, paymentMethod, discount, taxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout]);
+  }), [isMobile, themeColor, cart, customers, customerName, carNumber, paymentMethod, discount, taxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout]);
 
   return (
     <div className="page" style={{ paddingBottom: isMobile ? 90 : undefined }}>

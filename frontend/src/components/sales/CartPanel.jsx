@@ -12,7 +12,7 @@ const PAY_METHODS = [
 
 const fmt = n => Number(n || 0).toFixed(2);
 
-function CartPanel({ isMobile, themeColor, cart, customers, customerName, setCustomerName, paymentMethod, setPaymentMethod, discount, setDiscount, taxRate, setTaxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout, onClose }) {
+function CartPanel({ isMobile, themeColor, cart, customers, customerName, setCustomerName, carNumber, setCarNumber, paymentMethod, setPaymentMethod, discount, setDiscount, taxRate, setTaxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout, onClose }) {
   const cur = currency || 'Rs.';
   return (
     <div className="card" style={{ position: isMobile ? 'relative' : 'sticky', top: isMobile ? 'auto' : 80 }}>
@@ -30,6 +30,16 @@ function CartPanel({ isMobile, themeColor, cart, customers, customerName, setCus
             placeholder="Customer name or walk-in"
             style={{ border: 'none', outline: 'none', fontSize: 13, fontFamily: 'inherit', background: 'transparent', width: '100%' }} />
           <datalist id="cust-list">{customers.map(c => <option key={c.id} value={c.name} />)}</datalist>
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 12 }}>
+        <label style={{ fontSize: 11.5, fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: 5 }}>Car Number <span style={{ fontSize: 10, fontWeight: 500, color: '#9ca3af', textTransform: 'none' }}>(optional)</span></label>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, border: '1.5px solid #e5e7eb', borderRadius: 10, padding: '8px 12px' }}>
+          <span style={{ color: '#9ca3af', fontSize: 15 }}>🚗</span>
+          <input value={carNumber} onChange={e => setCarNumber(e.target.value)}
+            placeholder="e.g. ABC-123"
+            style={{ border: 'none', outline: 'none', fontSize: 13, fontFamily: 'inherit', background: 'transparent', width: '100%', textTransform: 'uppercase' }} />
         </div>
       </div>
 

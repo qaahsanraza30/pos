@@ -81,13 +81,28 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       'siraj': 'سراج', 'tanveer': 'تنوير', 'tanvir': 'تنوير', 'tayyab': 'طيب',
       'wajid': 'واجد', 'wakeel': 'وكيل', 'zafar': 'ظفر', 'zaman': 'زمان',
     };
+    // Phonetic letter map for unknown names
+    const ph = {
+      'sh':'ش','kh':'خ','gh':'غ','th':'ث','dh':'ذ','ss':'ص','dd':'ض','tt':'ط','zz':'ظ',
+      'a':'ا','b':'ب','t':'ت','j':'ج','h':'ح','d':'د','r':'ر','z':'ز','s':'س',
+      'e':'ي','f':'ف','q':'ق','k':'ك','l':'ل','m':'م','n':'ن','w':'و','y':'ي',
+      'i':'ي','u':'و','o':'و','p':'ب','v':'ف','g':'ج','c':'ك','x':'كس',
+    };
+    const phonetic = (word) => {
+      let res = ''; let i = 0;
+      while (i < word.length) {
+        const two = word.slice(i, i+2);
+        if (ph[two]) { res += ph[two]; i += 2; }
+        else if (ph[word[i]]) { res += ph[word[i]]; i++; }
+        else { res += word[i]; i++; }
+      }
+      return res;
+    };
+
     const lower = name.toLowerCase().trim();
     if (map[lower]) return map[lower];
-    // Try matching each word
     const words = lower.split(/\s+/);
-    const translated = words.map(w => map[w] || w);
-    if (translated.some((w, i) => w !== words[i])) return translated.join(' ');
-    return name;
+    return words.map(w => map[w] || phonetic(w)).join(' ');
   };
 
   const arCashierName = toArabicName(user?.name);
@@ -197,6 +212,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                   { enLabel: 'Time',       enVal: timeStr,              arLabel: 'الوقت',        arVal: arTimeStr },
                   { enLabel: 'Cashier',    enVal: user?.name || 'Admin',arLabel: 'الكاشير',      arVal: arCashierName },
                   ...(lastSale.customer_name?.trim() ? [{ enLabel: 'Customer', enVal: lastSale.customer_name, arLabel: 'العميل', arVal: arCustomerName }] : []),
+                  ...(lastSale.car_number?.trim() ? [{ enLabel: 'Car No', enVal: lastSale.car_number.toUpperCase(), arLabel: 'رقم السيارة', arVal: lastSale.car_number.toUpperCase() }] : []),
                 ].map(row => (
                   <tr key={row.enLabel}>
                     <td style={{ padding: '3px 0', width: '50%' }}>
