@@ -61,104 +61,111 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
     item.tyre_name || item.product_name || item.medicine_name || item.item_name || item.name || '—';
 
   const F = "'Segoe UI', Tahoma, Arial, sans-serif";
-  const dots = '..............................';
+  const dots16 = '................';
+  const dots24 = '........................';
 
   const MIN_ROWS = 10;
   const rows = [...lastSale.items];
   while (rows.length < MIN_ROWS) rows.push(null);
 
+  const leftMeta = [
+    { en: 'Name',   val: lastSale.customer_name, ar: 'اللاسم' },
+    { en: 'Mobile', val: null,                   ar: 'رقم الهاتف' },
+    { en: 'Plate',  val: carNum,                 ar: 'رقم السيارة' },
+  ];
+  const rightMeta = [
+    { en: 'Vehicle Type', val: null,    ar: 'نوع السيارة' },
+    { en: 'Date',         val: dateStr, ar: 'التاريخ' },
+  ];
+
+  const MetaRow = ({ en, val, ar, last }) => (
+    <div style={{
+      display: 'flex', alignItems: 'center',
+      padding: '7px 0',
+      borderBottom: last ? 'none' : '1px dashed #bbb',
+    }}>
+      <span style={{ fontWeight: 800, minWidth: 70, fontSize: 12 }}>{en}</span>
+      <span style={{ color: '#444', margin: '0 2px', fontWeight: 700 }}>:</span>
+      <span style={{ color: '#222', flex: 1, fontSize: 12, fontWeight: 700 }}>{val || dots24}</span>
+      <span style={{ color: '#bbb', fontSize: 11, margin: '0 4px' }}>{dots16}</span>
+      <span style={{ color: '#444', margin: '0 2px', fontWeight: 700 }}>:</span>
+      <span style={{ fontWeight: 800, fontSize: 12, direction: 'rtl', minWidth: 80, textAlign: 'right' }}>{ar}</span>
+    </div>
+  );
+
   return (
     <div className="modal-overlay invoice-overlay"
       style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)', padding: 0, display: 'flex', alignItems: 'stretch' }}>
-      <div style={{ width: '100%', maxWidth: 720, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.5)' }}>
+      <div style={{ width: '100%', maxWidth: 760, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.5)' }}>
 
         <div className="print-receipt"
           style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: F, width: '100%', display: 'flex', flexDirection: 'column' }}>
 
           {/* ── HEADER ── */}
-          <div style={{ padding: '14px 20px 12px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1.5px solid #ccc' }}>
-            <div style={{ flex: 1, fontSize: 11, color: '#333', lineHeight: 2.1, fontWeight: 600 }}>
-              {phone   && <div><b>☎</b> : {phone}</div>}
-              {email   && <div><b>✉</b> : {email}</div>}
-              {address && <div><b>📍</b> : {address}</div>}
+          <div style={{ padding: '14px 22px 12px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1.5px solid #ccc' }}>
+            {/* Contact */}
+            <div style={{ flex: 1, fontSize: 12, color: '#222', lineHeight: 2.2, fontWeight: 800 }}>
+              {phone   && <div>☎ : {phone}</div>}
+              {email   && <div>✉ : {email}</div>}
+              {address && <div>📍 : {address}</div>}
             </div>
+            {/* Shop names */}
             <div style={{ flex: 2, textAlign: 'center' }}>
-              <div style={{ fontSize: 18, fontWeight: 900, color: '#111', lineHeight: 1.3 }}>{shopName}</div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: '#111', lineHeight: 1.6, direction: 'rtl', marginTop: 2 }}>{shopNameAr}</div>
+              <div style={{ fontSize: 19, fontWeight: 900, color: '#111', lineHeight: 1.3 }}>{shopName}</div>
+              <div style={{ fontSize: 21, fontWeight: 900, color: '#111', lineHeight: 1.6, direction: 'rtl', marginTop: 2 }}>{shopNameAr}</div>
             </div>
+            {/* Logo */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
               {bInfo.logoBase64
-                ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 120, height: 120, objectFit: 'contain' }} />
-                : <img src="/icon.png" alt="logo" style={{ width: 120, height: 120, objectFit: 'contain' }} />
+                ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 140, height: 140, objectFit: 'contain' }} />
+                : <img src="/icon.png" alt="logo" style={{ width: 140, height: 140, objectFit: 'contain' }} />
               }
             </div>
           </div>
 
           {/* ── TITLE ── */}
           <div style={{ textAlign: 'center', padding: '14px 0 8px' }}>
-            <div style={{ fontSize: 42, fontWeight: 900, color: accent, letterSpacing: 16, direction: 'rtl', lineHeight: 1 }}>فـــاتـــورة</div>
-            <div style={{ fontSize: 16, fontWeight: 900, color: accent, letterSpacing: 7, marginTop: 4 }}>INVOICE</div>
+            <div style={{ fontSize: 44, fontWeight: 900, color: accent, letterSpacing: 18, direction: 'rtl', lineHeight: 1 }}>فـــاتـــورة</div>
+            <div style={{ fontSize: 17, fontWeight: 900, color: accent, letterSpacing: 8, marginTop: 4 }}>INVOICE</div>
           </div>
 
           {/* ── META ── */}
-          <div style={{ margin: '8px 20px 12px', display: 'flex' }}>
-            {/* Left */}
+          <div style={{ margin: '8px 22px 12px', display: 'flex' }}>
+            {/* Left col */}
             <div style={{ flex: 1, paddingRight: 16, borderRight: `2.5px solid ${accent}` }}>
-              {[
-                { en: 'Name',   val: lastSale.customer_name, ar: 'اللاسم' },
-                { en: 'Mobile', val: null,                   ar: 'رقم الهاتف' },
-                { en: 'Plate',  val: carNum,                 ar: 'رقم السيارة' },
-              ].map((row, i, arr) => (
-                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10, paddingBottom: 8, borderBottom: i === arr.length-1 ? 'none' : '1px dashed #bbb' }}>
-                  <span style={{ fontWeight: 800, minWidth: 55, fontSize: 12 }}>{row.en}</span>
-                  <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
-                  <span style={{ color: '#333', flex: 1, fontSize: 12, fontWeight: 700 }}>{row.val || dots}</span>
-                  <span style={{ color: '#aaa', fontSize: 12 }}>......</span>
-                  <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
-                  <span style={{ fontWeight: 800, fontSize: 12, direction: 'rtl', minWidth: 85, textAlign: 'right' }}>{row.ar}</span>
-                </div>
+              {leftMeta.map((row, i) => (
+                <MetaRow key={row.en} {...row} last={i === leftMeta.length - 1} />
               ))}
             </div>
-            {/* Right */}
+            {/* Right col */}
             <div style={{ flex: 1, paddingLeft: 16 }}>
-              {[
-                { en: 'Vehicle Type', val: null,    ar: 'نوع السيارة' },
-                { en: 'Date',         val: dateStr, ar: 'التاريخ' },
-              ].map((row, i, arr) => (
-                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10, paddingBottom: 8, borderBottom: i === arr.length-1 ? 'none' : '1px dashed #bbb' }}>
-                  <span style={{ fontWeight: 800, minWidth: 85, fontSize: 12 }}>{row.en}</span>
-                  <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
-                  <span style={{ color: '#333', flex: 1, fontSize: 12, fontWeight: 700 }}>{row.val || dots.slice(0,16)}</span>
-                  <span style={{ color: '#aaa', fontSize: 12 }}>......</span>
-                  <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
-                  <span style={{ fontWeight: 800, fontSize: 12, direction: 'rtl', minWidth: 80, textAlign: 'right' }}>{row.ar}</span>
-                </div>
+              {rightMeta.map((row, i) => (
+                <MetaRow key={row.en} {...row} last={i === rightMeta.length - 1} />
               ))}
             </div>
           </div>
 
           {/* ── TABLE ── */}
-          <div style={{ margin: '0 20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, tableLayout: 'fixed' }}>
+          <div style={{ margin: '0 22px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, tableLayout: 'fixed', height: '100%' }}>
               <thead>
-                <tr style={{ borderBottom: `2px solid ${accent}` }}>
+                <tr style={{ borderBottom: `2px solid ${accent}`, backgroundColor: accent }}>
                   {[
-                    { ar: 'الرقم',       en: 'No.',        w: 42 },
-                    { ar: 'التفاصيل',    en: 'Description', w: null },
-                    { ar: 'الكمية',      en: 'Qty',         w: 55 },
-                    { ar: 'سعر الوحدة', en: 'Anti Price',  w: 90 },
-                    { ar: 'المبلغ',      en: 'Amount',      w: 90 },
+                    { ar: 'الرقم',      en: 'No.',         w: 44 },
+                    { ar: 'التفاصيل',   en: 'Description', w: null },
+                    { ar: 'الكمية',     en: 'Qty',         w: 58 },
+                    { ar: 'سعر الوحدة',en: 'Anti Price',  w: 95 },
+                    { ar: 'المبلغ',     en: 'Amount',      w: 95 },
                   ].map((col, ci) => (
                     <th key={ci} style={{
                       width: col.w || undefined,
-                      padding: '7px 6px',
+                      padding: '8px 6px',
                       textAlign: 'center',
                       fontSize: 11,
                       fontWeight: 900,
-                      color: '#111',
+                      color: '#fff',
                       backgroundColor: accent,
-                      color: '#000',
-                      borderRight: ci < 4 ? `1.5px solid rgba(255,255,255,0.4)` : 'none',
+                      borderRight: ci < 4 ? `1.5px solid rgba(255,255,255,0.35)` : 'none',
                       fontFamily: F,
                     }}>
                       <div style={{ direction: 'rtl', fontWeight: 900 }}>{col.ar}</div>
@@ -180,11 +187,11 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </tbody>
               <tfoot>
                 <tr style={{ borderTop: `2px solid ${accent}` }}>
-                  <td colSpan={3} style={{ padding: '8px 12px', fontSize: 12.5, fontWeight: 800 }}>
-                    Total {cur} : <span style={{ color: accent, fontWeight: 900, fontSize: 14 }}>{fmt(total)}</span>
+                  <td colSpan={3} style={{ padding: '8px 12px', fontSize: 13, fontWeight: 900 }}>
+                    Total {cur} : <span style={{ color: accent }}>{fmt(total)}</span>
                   </td>
-                  <td colSpan={2} style={{ padding: '8px 12px', textAlign: 'right', direction: 'rtl', fontSize: 12.5, fontWeight: 800 }}>
-                    الجموع : <span style={{ color: accent, fontWeight: 900, fontSize: 14 }}>{fmt(total)}</span>
+                  <td colSpan={2} style={{ padding: '8px 12px', textAlign: 'right', direction: 'rtl', fontSize: 13, fontWeight: 900 }}>
+                    الجموع : <span style={{ color: accent }}>{fmt(total)}</span>
                   </td>
                 </tr>
               </tfoot>
@@ -192,7 +199,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
           </div>
 
           {/* ── SIGNATURES ── */}
-          <div style={{ margin: '20px 20px 16px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24, textAlign: 'center' }}>
+          <div style={{ margin: '20px 22px 16px', display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24, textAlign: 'center' }}>
             {['Accountant', 'Salesman', 'Customer'].map(label => (
               <div key={label}>
                 <div style={{ borderBottom: '1.5px solid #555', height: 28, marginBottom: 6 }} />
