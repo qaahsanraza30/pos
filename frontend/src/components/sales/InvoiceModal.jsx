@@ -109,7 +109,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 { en: 'Mobile', val: null,                   ar: 'رقم الهاتف' },
                 { en: 'Plate',  val: carNum,                 ar: 'رقم السيارة' },
               ].map((row, i, arr) => (
-                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10 }}>
+                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10, paddingBottom: 8, borderBottom: i === arr.length-1 ? 'none' : '1px dashed #bbb' }}>
                   <span style={{ fontWeight: 800, minWidth: 55, fontSize: 12 }}>{row.en}</span>
                   <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
                   <span style={{ color: '#333', flex: 1, fontSize: 12, fontWeight: 700 }}>{row.val || dots}</span>
@@ -125,7 +125,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                 { en: 'Vehicle Type', val: null,    ar: 'نوع السيارة' },
                 { en: 'Date',         val: dateStr, ar: 'التاريخ' },
               ].map((row, i, arr) => (
-                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10 }}>
+                <div key={row.en} style={{ display: 'flex', alignItems: 'center', marginBottom: i === arr.length-1 ? 0 : 10, paddingBottom: 8, borderBottom: i === arr.length-1 ? 'none' : '1px dashed #bbb' }}>
                   <span style={{ fontWeight: 800, minWidth: 85, fontSize: 12 }}>{row.en}</span>
                   <span style={{ color: '#555', margin: '0 3px', fontWeight: 700 }}>:</span>
                   <span style={{ color: '#333', flex: 1, fontSize: 12, fontWeight: 700 }}>{row.val || dots.slice(0,16)}</span>
@@ -156,8 +156,9 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
                       fontSize: 11,
                       fontWeight: 900,
                       color: '#111',
-                      backgroundColor: '#fff',
-                      borderRight: ci < 4 ? `1.5px solid ${accent}` : 'none',
+                      backgroundColor: accent,
+                      color: '#000',
+                      borderRight: ci < 4 ? `1.5px solid rgba(255,255,255,0.4)` : 'none',
                       fontFamily: F,
                     }}>
                       <div style={{ direction: 'rtl', fontWeight: 900 }}>{col.ar}</div>
