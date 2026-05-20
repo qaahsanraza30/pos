@@ -102,7 +102,7 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
       <div style={{ width: '100%', maxWidth: 720, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.5)' }}>
 
         <div className="print-receipt"
-          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%', display: 'flex', flexDirection: 'column' }}>
+          style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%', display: 'flex', flexDirection: 'column', fontWeight: 700 }}>
 
           {/* ── HEADER ── */}
           <div style={{ padding: '14px 20px 12px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1.5px solid #ccc' }}>
@@ -152,25 +152,25 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
             <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, tableLayout: 'fixed' }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${accent}` }}>
-                  <th style={{ width: 42, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
-                    <div style={{ fontFamily: AR, direction: 'rtl' }}>الرقم</div>
-                    <div style={{ fontFamily: EN, fontStyle: 'italic' }}>No.</div>
+                  <th style={{ width: 42, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 900, color: '#111', backgroundColor: '#fff' }}>
+                    <div style={{ fontFamily: AR, direction: 'rtl', fontWeight: 900 }}>الرقم</div>
+                    <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 800 }}>No.</div>
                   </th>
                   <th style={{ padding: '7px 8px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
-                    <div style={{ fontFamily: AR, direction: 'rtl', letterSpacing: 2 }}>التفـاصـيـل</div>
-                    <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Description</div>
+                    <div style={{ fontFamily: AR, direction: 'rtl', letterSpacing: 4, fontWeight: 900 }}>الـتـفـاصـيـل</div>
+                    <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 800 }}>Description</div>
                   </th>
-                  <th style={{ width: 55, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
-                    <div style={{ fontFamily: AR, direction: 'rtl' }}>الكمية</div>
-                    <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Qty</div>
+                  <th style={{ width: 55, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 900, color: '#111', backgroundColor: '#fff' }}>
+                    <div style={{ fontFamily: AR, direction: 'rtl', fontWeight: 900 }}>الكمية</div>
+                    <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 800 }}>Qty</div>
                   </th>
-                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
-                    <div style={{ fontFamily: AR, direction: 'rtl' }}>سعر الوحدة</div>
-                    <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Anti Price</div>
+                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 900, color: '#111', backgroundColor: '#fff' }}>
+                    <div style={{ fontFamily: AR, direction: 'rtl', fontWeight: 900 }}>سعر الوحدة</div>
+                    <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 800 }}>Anti Price</div>
                   </th>
-                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
-                    <div style={{ fontFamily: AR, direction: 'rtl' }}>المبلغ</div>
-                    <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Amount</div>
+                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', fontSize: 11, fontWeight: 900, color: '#111', backgroundColor: '#fff' }}>
+                    <div style={{ fontFamily: AR, direction: 'rtl', fontWeight: 900 }}>المبلغ</div>
+                    <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 800 }}>Amount</div>
                   </th>
                 </tr>
               </thead>
