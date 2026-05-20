@@ -24,18 +24,17 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
     const map = {
       'ahsan raza':'أحسان رضا','ahsan':'أحسان','raza':'رضا','admin':'المسؤول',
       'awad':'عوض','muhammad':'محمد','mohammed':'محمد','ahmed':'أحمد','ali':'علي',
-      'hassan':'حسن','hussain':'حسين','usman':'عثمان','omar':'عمر','umar':'عمر',
-      'bilal':'بلال','hamza':'حمزة','fatima':'فاطمة','ayesha':'عائشة','sara':'سارة',
-      'maryam':'مريم','khalid':'خالد','tariq':'طارق','imran':'عمران','faisal':'فيصل',
-      'waleed':'وليد','salman':'سلمان','adnan':'عدنان','kamran':'كامران','naeem':'نعيم',
-      'zahid':'زاهد','shahid':'شاهد','rashid':'راشد','majid':'ماجد','waqar':'وقار',
-      'aamir':'عامر','amir':'أمير','shoaib':'شعيب','sohail':'سهيل','junaid':'جنيد',
-      'kashif':'كاشف','tahir':'طاهر','nasir':'ناصر','yasir':'ياسر','saad':'سعد',
-      'farhan':'فرحان','zubair':'زبير','noman':'نعمان','rehan':'ريحان','sufyan':'سفيان',
-      'talha':'طلحة','ibrahim':'إبراهيم','ismail':'إسماعيل','yusuf':'يوسف',
-      'mustafa':'مصطفى','qasim':'قاسم','rahim':'رحيم','saleem':'سليم','siraj':'سراج',
-      'tanveer':'تنوير','wajid':'واجد','walk-in':'زبون عابر','noor':'نور',
-      'al':'ال','waha':'واحة','car':'سيارة',
+      'hassan':'حسن','hussain':'حسين','usman':'عثمان','omar':'عمر','bilal':'بلال',
+      'hamza':'حمزة','fatima':'فاطمة','ayesha':'عائشة','sara':'سارة','maryam':'مريم',
+      'khalid':'خالد','tariq':'طارق','imran':'عمران','faisal':'فيصل','waleed':'وليد',
+      'salman':'سلمان','adnan':'عدنان','kamran':'كامران','naeem':'نعيم','zahid':'زاهد',
+      'shahid':'شاهد','rashid':'راشد','majid':'ماجد','waqar':'وقار','aamir':'عامر',
+      'amir':'أمير','shoaib':'شعيب','sohail':'سهيل','junaid':'جنيد','kashif':'كاشف',
+      'tahir':'طاهر','nasir':'ناصر','yasir':'ياسر','saad':'سعد','farhan':'فرحان',
+      'zubair':'زبير','noman':'نعمان','rehan':'ريحان','sufyan':'سفيان','talha':'طلحة',
+      'ibrahim':'إبراهيم','ismail':'إسماعيل','yusuf':'يوسف','mustafa':'مصطفى',
+      'qasim':'قاسم','rahim':'رحيم','saleem':'سليم','siraj':'سراج','tanveer':'تنوير',
+      'wajid':'واجد','walk-in':'زبون عابر','noor':'نور','al':'ال','waha':'واحة',
     };
     const ph = {
       'sh':'ش','kh':'خ','gh':'غ','th':'ث','dh':'ذ','ss':'ص','dd':'ض','tt':'ط',
@@ -70,54 +69,59 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
   const rows = [...lastSale.items];
   while (rows.length < MIN_ROWS) rows.push(null);
 
-  const dots = '..............................';
-
-  // Meta row helper
-  const MetaRow = ({ enLabel, enValue, arLabel, mb = 9 }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: mb }}>
-      <div style={{ fontSize: 12, fontFamily: SANS }}>
-        <b>{enLabel}</b>
-        <span style={{ color: '#555', margin: '0 4px' }}>:</span>
-        <span style={{ color: '#333' }}>{enValue || dots}</span>
-      </div>
-      <div style={{ fontSize: 12, fontFamily: AR, direction: 'rtl' }}>
-        <span style={{ color: '#aaa' }}>{dots}</span>
-        <span style={{ color: '#555', margin: '0 4px' }}>:</span>
-        <b>{arLabel}</b>
-      </div>
+  // PDF-style meta row: "Name  :  ............  :  اللاسم"
+  const MetaRow = ({ enLabel, enValue, arLabel, last = false }) => (
+    <div style={{ display: 'flex', alignItems: 'center', marginBottom: last ? 0 : 10 }}>
+      {/* English label */}
+      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: SANS, minWidth: 80 }}>{enLabel}</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
+      {/* Value or dots */}
+      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1 }}>
+        {enValue || '..............................'}
+      </span>
+      {/* Arabic dots */}
+      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS }}>......</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
+      {/* Arabic label */}
+      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: AR, direction: 'rtl', minWidth: 80, textAlign: 'right' }}>{arLabel}</span>
     </div>
   );
 
-  const thStyle = (extra = {}) => ({
-    padding: '7px 6px',
-    textAlign: 'center',
-    fontSize: 11,
-    fontWeight: 800,
-    color: '#111',
-    backgroundColor: '#ffffff',
-    borderRight: `1.5px solid ${accent}`,
-    ...extra,
-  });
+  const MetaRowRight = ({ enLabel, enValue, arLabel, last = false }) => (
+    <div style={{ display: 'flex', alignItems: 'center', marginBottom: last ? 0 : 10 }}>
+      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: SANS, minWidth: 90 }}>{enLabel}</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
+      <span style={{ fontSize: 12, color: '#333', fontFamily: SANS, flex: 1 }}>
+        {enValue || '........................'}
+      </span>
+      <span style={{ fontSize: 12, color: '#aaa', fontFamily: SANS }}>......</span>
+      <span style={{ fontSize: 12, color: '#555', margin: '0 3px' }}>:</span>
+      <span style={{ fontSize: 12, fontWeight: 700, fontFamily: AR, direction: 'rtl', minWidth: 70, textAlign: 'right' }}>{arLabel}</span>
+    </div>
+  );
 
   return (
     <div className="modal-overlay invoice-overlay"
       style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)', padding: 0, display: 'flex', alignItems: 'stretch' }}>
-      <div style={{ width: '100%', maxWidth: 720, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
+      <div style={{ width: '100%', maxWidth: 720, display: 'flex', flexDirection: 'column', height: '100vh', maxHeight: '100vh', margin: '0 auto', overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.5)' }}>
 
         <div className="print-receipt"
           style={{ overflowY: 'auto', flex: 1, background: '#fff', fontFamily: SANS, width: '100%', display: 'flex', flexDirection: 'column' }}>
 
           {/* ── HEADER ── */}
           <div style={{ padding: '14px 20px 12px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1.5px solid #ccc' }}>
-            <div style={{ flex: 1.1, fontSize: 11, color: '#333', lineHeight: 2.1, fontFamily: SANS }}>
+            {/* Left contact */}
+            <div style={{ flex: 1, fontSize: 11, color: '#333', lineHeight: 2.1, fontFamily: SANS }}>
               {phone   && <div><b>☎</b> : {phone}</div>}
               {email   && <div><b>✉</b> : {email}</div>}
               {address && <div><b>📍</b> : {address}</div>}
             </div>
+            {/* Center names */}
             <div style={{ flex: 2, textAlign: 'center' }}>
               <div style={{ fontSize: 18, fontWeight: 900, color: '#111', fontFamily: EN, lineHeight: 1.3 }}>{shopName}</div>
               <div style={{ fontSize: 20, fontWeight: 800, color: '#111', fontFamily: AR, lineHeight: 1.6, direction: 'rtl', marginTop: 2 }}>{shopNameAr}</div>
             </div>
+            {/* Right logo */}
             <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
               {bInfo.logoBase64
                 ? <img src={bInfo.logoBase64} alt="logo" style={{ width: 120, height: 120, objectFit: 'contain' }} />
@@ -127,50 +131,48 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
           </div>
 
           {/* ── TITLE ── */}
-          <div style={{ textAlign: 'center', padding: '14px 0 6px' }}>
-            <div style={{ fontSize: 38, fontWeight: 900, color: accent, fontFamily: AR, letterSpacing: 12, direction: 'rtl', lineHeight: 1 }}>فـــاتـــورة</div>
-            <div style={{ fontSize: 16, fontWeight: 900, color: accent, letterSpacing: 7, fontFamily: EN, marginTop: 3 }}>INVOICE</div>
+          <div style={{ textAlign: 'center', padding: '14px 0 8px' }}>
+            <div style={{ fontSize: 40, fontWeight: 900, color: accent, fontFamily: AR, letterSpacing: 14, direction: 'rtl', lineHeight: 1 }}>فـــاتـــورة</div>
+            <div style={{ fontSize: 16, fontWeight: 900, color: accent, letterSpacing: 7, fontFamily: EN, marginTop: 4 }}>INVOICE</div>
           </div>
 
-          {/* ── META ── */}
-          <div style={{ margin: '10px 20px', display: 'flex', border: '1px solid #bbb' }}>
-
-            {/* Left: Name / Mobile / Plate */}
-            <div style={{ flex: 1, padding: '10px 12px', borderRight: `2.5px solid ${accent}` }}>
+          {/* ── META SECTION ── */}
+          <div style={{ margin: '8px 20px 12px', display: 'flex', gap: 0 }}>
+            {/* Left col */}
+            <div style={{ flex: 1, paddingRight: 16, borderRight: `2.5px solid ${accent}` }}>
               <MetaRow enLabel="Name"   enValue={lastSale.customer_name} arLabel="اللاسم" />
               <MetaRow enLabel="Mobile" enValue={null}                   arLabel="رقم الهاتف" />
-              <MetaRow enLabel="Plate"  enValue={carNum}                 arLabel="رقم السيارة" mb={0} />
+              <MetaRow enLabel="Plate"  enValue={carNum}                 arLabel="رقم السيارة" last />
             </div>
-
-            {/* Right: Vehicle Type / Date */}
-            <div style={{ flex: 1, padding: '10px 12px' }}>
-              <MetaRow enLabel="Vehicle Type" enValue={null}    arLabel="نوع السيارة" />
-              <MetaRow enLabel="Date"         enValue={dateStr} arLabel="التاريخ"     mb={0} />
+            {/* Right col */}
+            <div style={{ flex: 1, paddingLeft: 16 }}>
+              <MetaRowRight enLabel="Vehicle Type" enValue={null}    arLabel="نوع السيارة" />
+              <MetaRowRight enLabel="Date"         enValue={dateStr} arLabel="التاريخ"     last />
             </div>
           </div>
 
           {/* ── ITEMS TABLE ── */}
-          <div style={{ margin: '10px 20px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, tableLayout: 'fixed', flex: 1 }}>
+          <div style={{ margin: '0 20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', border: `2px solid ${accent}`, tableLayout: 'fixed' }}>
               <thead>
                 <tr style={{ borderBottom: `2px solid ${accent}` }}>
-                  <th style={thStyle({ width: 40 })}>
+                  <th style={{ width: 42, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
                     <div style={{ fontFamily: AR, direction: 'rtl' }}>الرقم</div>
                     <div style={{ fontFamily: EN, fontStyle: 'italic' }}>No.</div>
                   </th>
-                  <th style={thStyle({})}>
+                  <th style={{ padding: '7px 8px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
                     <div style={{ fontFamily: AR, direction: 'rtl', letterSpacing: 2 }}>التفـاصـيـل</div>
                     <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Description</div>
                   </th>
-                  <th style={thStyle({ width: 55 })}>
+                  <th style={{ width: 55, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
                     <div style={{ fontFamily: AR, direction: 'rtl' }}>الكمية</div>
                     <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Qty</div>
                   </th>
-                  <th style={thStyle({ width: 90 })}>
+                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', borderRight: `1.5px solid ${accent}`, fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
                     <div style={{ fontFamily: AR, direction: 'rtl' }}>سعر الوحدة</div>
                     <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Anti Price</div>
                   </th>
-                  <th style={{ ...thStyle({ width: 90 }), borderRight: 'none' }}>
+                  <th style={{ width: 90, padding: '7px 4px', textAlign: 'center', fontSize: 11, fontWeight: 800, color: '#111', backgroundColor: '#fff' }}>
                     <div style={{ fontFamily: AR, direction: 'rtl' }}>المبلغ</div>
                     <div style={{ fontFamily: EN, fontStyle: 'italic' }}>Amount</div>
                   </th>
@@ -178,20 +180,20 @@ export default function InvoiceModal({ lastSale, themeColor, user, currency, onC
               </thead>
               <tbody>
                 {rows.map((item, i) => (
-                  <tr key={i} style={{ borderBottom: '1px dashed #ccc', height: 36 }}>
-                    <td style={{ padding: '4px 6px', fontSize: 12, fontWeight: 700, textAlign: 'center', borderRight: `1px solid ${accent}30` }}>
+                  <tr key={i} style={{ borderBottom: '1px dashed #bbb', height: 34 }}>
+                    <td style={{ padding: '3px 6px', fontSize: 12, fontWeight: 700, textAlign: 'center', borderRight: `1px solid ${accent}40` }}>
                       {item ? i + 1 : ''}
                     </td>
-                    <td style={{ padding: '4px 8px', fontSize: 12, fontWeight: 600, borderRight: `1px solid ${accent}30`, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <td style={{ padding: '3px 8px', fontSize: 12, fontWeight: 600, borderRight: `1px solid ${accent}40`, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {item ? getItemName(item) : ''}
                     </td>
-                    <td style={{ padding: '4px 6px', fontSize: 12, fontWeight: 700, textAlign: 'center', borderRight: `1px solid ${accent}30` }}>
+                    <td style={{ padding: '3px 6px', fontSize: 12, fontWeight: 700, textAlign: 'center', borderRight: `1px solid ${accent}40` }}>
                       {item ? item.quantity : ''}
                     </td>
-                    <td style={{ padding: '4px 6px', fontSize: 12, fontWeight: 700, textAlign: 'right', borderRight: `1px solid ${accent}30` }}>
+                    <td style={{ padding: '3px 6px', fontSize: 12, fontWeight: 700, textAlign: 'right', borderRight: `1px solid ${accent}40` }}>
                       {item ? fmt(item.unit_price) : ''}
                     </td>
-                    <td style={{ padding: '4px 6px', fontSize: 12, fontWeight: 800, textAlign: 'right' }}>
+                    <td style={{ padding: '3px 6px', fontSize: 12, fontWeight: 800, textAlign: 'right' }}>
                       {item ? fmt(item.unit_price * item.quantity - (item.discount || 0)) : ''}
                     </td>
                   </tr>
