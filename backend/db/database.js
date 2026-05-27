@@ -111,7 +111,18 @@ function convertParams(p = []) {
 
 // ─── SCHEMA INIT ─────────────────────────────────────────────────────────────
 const initDb = async () => {
-  const client = await pool.connect();
+  // Retry connecting up to 5 times with increasing delay
+  let client;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      client = await pool.connect();
+      break;
+    } catch (err) {
+      console.warn(`DB connect attempt ${attempt}/5 failed: ${err.message}`);
+      if (attempt === 5) throw err;
+      await new Promise(r => setTimeout(r, attempt * 2000));
+    }
+  }
   try {
     await client.query('BEGIN');
 
@@ -429,8 +440,8 @@ const initDb = async () => {
 };
 
 initDb().catch(err => {
-  console.error('DB init failed, will retry in 5s:', err.message);
-  setTimeout(() => initDb().catch(console.error), 5000);
+  console.error('DB init failed after retries:', err.message);
+  // Keep server running — routes will fail gracefully
 });
 
 const getTenantDb = (userId) => makeTenantDb(userId);
