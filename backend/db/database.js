@@ -9,23 +9,50 @@ console.log('DB connecting to:', connectionString ? connectionString.replace(/:(
 const pool = new Pool({
   connectionString,
   ssl: connectionString && !connectionString.includes('localhost') ? { rejectUnauthorized: false } : false,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+  keepAlive: true,
+  keepAliveInitialDelayMillis: 10000,
 });
+
+// Handle pool errors gracefully — don't crash on ECONNRESET
+pool.on('error', (err) => {
+  console.error('PG pool error (non-fatal):', err.message);
+});
+
+// Retry wrapper for transient connection errors
+const withRetry = async (fn, retries = 3, delay = 1000) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const transient = ['ECONNRESET','ECONNREFUSED','ETIMEDOUT','EPIPE','57P01'].some(c => err.code === c || err.message?.includes(c));
+      if (transient && i < retries - 1) {
+        console.warn(`DB transient error (${err.code}), retrying in ${delay}ms... (${i+1}/${retries})`);
+        await new Promise(r => setTimeout(r, delay * (i + 1)));
+      } else {
+        throw err;
+      }
+    }
+  }
+};
 
 // Helper: run query and return rows
 pool.query_ = async (sql, params = []) => {
-  const res = await pool.query(sql, params);
+  const res = await withRetry(() => pool.query(sql, params));
   return res.rows;
 };
 
 // Helper: get single row
 pool.get_ = async (sql, params = []) => {
-  const res = await pool.query(sql, params);
+  const res = await withRetry(() => pool.query(sql, params));
   return res.rows[0] || null;
 };
 
 // Helper: run INSERT/UPDATE/DELETE, return result
 pool.run_ = async (sql, params = []) => {
-  const res = await pool.query(sql, params);
+  const res = await withRetry(() => pool.query(sql, params));
   return res;
 };
 
@@ -401,7 +428,10 @@ const initDb = async () => {
   }
 };
 
-initDb().catch(console.error);
+initDb().catch(err => {
+  console.error('DB init failed, will retry in 5s:', err.message);
+  setTimeout(() => initDb().catch(console.error), 5000);
+});
 
 const getTenantDb = (userId) => makeTenantDb(userId);
 

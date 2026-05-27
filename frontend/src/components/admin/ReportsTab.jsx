@@ -38,7 +38,7 @@ export default function ReportsTab({ stats, users }) {
   const statCards = [
     { label:'Total Revenue', value:`Rs.${Number(totalRevenue).toLocaleString('en-PK')}`, sub:`${payments.length} payments`, bg:'#f0fdf4', iconBg:'#dcfce7', border:'#bbf7d0', color:'#22c55e' },
     { label:'Avg Payment',   value:`Rs.${Number(avgPayment).toLocaleString('en-PK')}`,   sub:'per transaction', bg:'#eff6ff', iconBg:'#dbeafe', border:'#bfdbfe', color:'#3b82f6' },    { label:'Monthly Plans', value:monthlyCount, sub:`${lifetimeCount} lifetime`, bg:'#f5f3ff', iconBg:'#ede9fe', border:'#ddd6fe', color:'#8b5cf6' },
-    { label:'MoM Growth', value:momGrowth!=null?`${momPos?'+':''}${momGrowth}%`:'—', squb:'vs last month', bg:momPos?'#f0fdf4':'#fef2f2', iconBg:momPos?'#dcfce7':'#fecaca', border:momPos?'#bbf7d0':'#fecaca', color:momPos?'#22c55e':'#ef4444' },
+    { label:'MoM Growth', value:momGrowth!=null?`${momPos?'+':''}${momGrowth}%`:'—', sub:'vs last month', bg:momPos?'#f0fdf4':'#fef2f2', iconBg:momPos?'#dcfce7':'#fecaca', border:momPos?'#bbf7d0':'#fecaca', color:momPos?'#22c55e':'#ef4444' },
   ];
 
   return (
