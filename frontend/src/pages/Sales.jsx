@@ -159,17 +159,15 @@ export default function Sales({ user }) {
   const taxAmt = useMemo(() => ((subtotal - discountAmt) * taxRate) / 100, [subtotal, discountAmt, taxRate]);
   const total = useMemo(() => subtotal - discountAmt + taxAmt, [subtotal, discountAmt, taxAmt]);
 
-  const handleCheckout = useCallback(async () => {
+  const handleCheckout = useCallback(async ({ cashReceived: cashRec } = {}) => {
     if (!cart.length) return toast.error('Cart is empty');
     try {
-      const res = await salesAPI.create({ customer_name: customerName, items: cart, discount: discountAmt, tax: taxAmt, payment_method: paymentMethod });
-      // Get daily invoice number for this user
+      const res = await salesAPI.create({ customer_name: customerName, items: cart, discount: discountAmt, tax: taxAmt, payment_method: paymentMethod, car_number: carNumber });
       let dailyNum = 1;
-      try {
-        const dinRes = await salesAPI.getDailyInvoiceNumber();
-        dailyNum = dinRes.data.invoiceNumber;
-      } catch (_) {}
-      setLastSale({ id: res.data.id, dailyInvoiceNumber: dailyNum, customer_name: customerName, car_number: carNumber, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, date: new Date().toLocaleString(), created_at: new Date().toISOString() });
+      try { const dinRes = await salesAPI.getDailyInvoiceNumber(); dailyNum = dinRes.data.invoiceNumber; } catch (_) {}
+      const cashRecNum  = cashRec ? parseFloat(cashRec) : null;
+      const changeAmt   = cashRecNum !== null ? cashRecNum - total : null;
+      setLastSale({ id: res.data.id, dailyInvoiceNumber: dailyNum, customer_name: customerName, car_number: carNumber, items: [...cart], subtotal, discount: discountAmt, tax: taxAmt, total, payment_method: paymentMethod, cash_received: cashRecNum, change_amount: changeAmt, date: new Date().toLocaleString(), created_at: new Date().toISOString() });
       setCart([]); setCustomerName(''); setCarNumber(''); setDiscount(0); setTaxRate(0);
       tyresAPI.getAll().then(r => setItems(Array.isArray(r.data) ? r.data : []));
       sparePartsAPI.getAll().then(r => setSpareParts(Array.isArray(r.data) ? r.data : []));
@@ -185,7 +183,7 @@ export default function Sales({ user }) {
     }
   }, [cart, customerName, discountAmt, taxAmt, paymentMethod, subtotal, total, loadHistory]);
 
-  const handlePrint = useCallback(() => window.print(), []);
+  const handlePrint = useCallback(() => {}, []);
 
   const handleScan = useCallback((code) => {
     const found = items.find(t => t.barcode && t.barcode === code);
@@ -209,7 +207,8 @@ export default function Sales({ user }) {
     subtotal, discountAmt, taxAmt, total, currency,
     updateQty, removeItem, handleCheckout,
     onClose: () => setShowCart(false),
-  }), [isMobile, themeColor, cart, customers, customerName, carNumber, paymentMethod, discount, taxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout]);
+    businessType: user?.business_type,
+  }), [isMobile, themeColor, cart, customers, customerName, carNumber, paymentMethod, discount, taxRate, subtotal, discountAmt, taxAmt, total, currency, updateQty, removeItem, handleCheckout, user?.business_type]);
 
   return (
     <div className="page" style={{ paddingBottom: isMobile ? 90 : undefined }}>

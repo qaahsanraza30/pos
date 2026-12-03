@@ -288,7 +288,36 @@ export default function Inventory({ user }) {
             <div className="modal-footer">
               <button className="btn btn-secondary" onClick={() => setBarcodeItem(null)}>Close</button>
               <button className="btn btn-primary" style={{ background: themeColor, borderColor: themeColor }}
-                onClick={() => window.print()}>Print Barcode</button>
+                onClick={() => {
+                  const svg = document.querySelector('.modal-body svg');
+                  if (!svg) return;
+                  const svgData = new XMLSerializer().serializeToString(svg);
+                  const iframe = document.createElement('iframe');
+                  iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:0;height:0;border:0;';
+                  document.body.appendChild(iframe);
+                  const doc = iframe.contentDocument || iframe.contentWindow.document;
+                  doc.open();
+                  doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Barcode</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif;}
+  .item-name{font-size:13px;font-weight:700;color:#111;margin-bottom:10px;text-align:center;}
+  .barcode-num{font-size:12px;color:#555;margin-top:6px;text-align:center;}
+  svg{max-width:100%;height:auto;}
+  @page{size:80mm auto;margin:0;}
+  @media print{body{padding:10px;}}
+</style></head><body>
+  <div class="item-name">${cfg.itemName(barcodeItem)}</div>
+  ${svgData}
+  <div class="barcode-num">${barcodeItem.barcode}</div>
+</body></html>`);
+                  doc.close();
+                  setTimeout(() => {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                    setTimeout(() => { if (document.body.contains(iframe)) document.body.removeChild(iframe); }, 2000);
+                  }, 500);
+                }}>Print Barcode</button>
             </div>
           </div>
         </div>

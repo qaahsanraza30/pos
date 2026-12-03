@@ -114,7 +114,7 @@ router.post('/', async (req, res) => {
     const uid = req.user.id;
     const biz = req.user.business_type;
     const { salesTbl, itemsTbl, itemIdCol, itemNameCol, itemJoinCol, invTbl } = cfg(biz);
-    const { customer_id, customer_name, items, discount, tax, payment_method, notes, table_id } = req.body;
+    const { customer_id, customer_name, car_number, items, discount, tax, payment_method, notes, table_id } = req.body;
     if (!items || items.length === 0) return res.status(400).json({ error: 'No items' });
 
     const subtotal    = items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
@@ -131,8 +131,8 @@ router.post('/', async (req, res) => {
       saleId = r.rows[0].id;
     } else {
       const r = await pool.query(
-        `INSERT INTO ${salesTbl} (user_id,customer_id,customer_name,subtotal,discount,tax,total,payment_method,notes,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'completed') RETURNING id`,
-        [uid, customer_id || null, customer_name || 'Walk-in', subtotal, discountAmt, taxAmt, total, payment_method || 'Cash', notes || null]
+        `INSERT INTO ${salesTbl} (user_id,customer_id,customer_name,car_number,subtotal,discount,tax,total,payment_method,notes,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'completed') RETURNING id`,
+        [uid, customer_id || null, customer_name || 'Walk-in', car_number || null, subtotal, discountAmt, taxAmt, total, payment_method || 'Cash', notes || null]
       );
       saleId = r.rows[0].id;
     }

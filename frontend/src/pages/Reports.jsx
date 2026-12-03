@@ -63,7 +63,7 @@ export default function Reports({ user }) {
     setDailyPage(0);
     reportsAPI.getSales({ from, to }).then(r => setSalesRep(r.data));
     reportsAPI.getInventory().then(r => setInvRep(r.data));
-    reportsAPI.getPaymentsChart().then(r => setPayments(r.data));
+    reportsAPI.getPaymentsChart().then(r => setPayments((r.data||[]).map(p => ({ ...p, value: parseInt(p.value) || 0 }))));
     if (biz === 'tyre_shop') sparePartsAPI.getSummary().then(r => setSpRep(r.data)).catch(() => {});
     if (biz === 'pharmacy') checkupsAPI.getSummary().then(r => setCheckupRep(r.data)).catch(() => {});
   }, [from, to]);
