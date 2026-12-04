@@ -33,10 +33,27 @@ router.get('/stats/summary', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// Map price <-> sell_price for frontend compatibility
+const normalizeOut = (biz, row) => {
+  if (biz === 'tyre_shop' && row.sell_price !== undefined) {
+    row.price = row.sell_price;
+  }
+  return row;
+};
+
+const normalizeIn = (biz, data) => {
+  if (biz === 'tyre_shop' && data.price !== undefined) {
+    data.sell_price = data.price;
+    delete data.price;
+  }
+  return data;
+};
+
 router.get('/', async (req, res) => {
   try {
     const uid = req.user.id;
-    const table = getTable(req.user.business_type);
+    const biz = req.user.business_type;
+    const table = getTable(biz);
     const { type, category, search } = req.query;
     let query = `SELECT * FROM ${table} WHERE user_id=$1`;
     const params = [uid];
@@ -46,31 +63,33 @@ router.get('/', async (req, res) => {
     if (category && category !== 'All') { query += ` AND category = $${idx++}`; params.push(category); }
 
     if (search) {
-      const cols = getSearchCols(req.user.business_type);
+      const cols = getSearchCols(biz);
       query += ' AND (' + cols.map(c => `${c} ILIKE $${idx++}`).join(' OR ') + ')';
       cols.forEach(() => params.push(`%${search}%`));
     }
 
-    query += ' ORDER BY ' + (req.user.business_type === 'tyre_shop' ? 'brand, model' : 'name');
+    query += ' ORDER BY ' + (biz === 'tyre_shop' ? 'brand, model' : 'name');
     const r = await pool.query(query, params);
-    res.json(r.rows);
+    res.json(r.rows.map(row => normalizeOut(biz, row)));
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 router.get('/:id', async (req, res) => {
   try {
-    const table = getTable(req.user.business_type);
+    const biz = req.user.business_type;
+    const table = getTable(biz);
     const r = await pool.query(`SELECT * FROM ${table} WHERE id=$1 AND user_id=$2`, [req.params.id, req.user.id]);
     if (!r.rows[0]) return res.status(404).json({ error: 'Not found' });
-    res.json(r.rows[0]);
+    res.json(normalizeOut(biz, r.rows[0]));
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 router.post('/', async (req, res) => {
   try {
     const uid = req.user.id;
-    const table = getTable(req.user.business_type);
-    const data = { ...req.body, user_id: uid };
+    const biz = req.user.business_type;
+    const table = getTable(biz);
+    const data = normalizeIn(biz, { ...req.body, user_id: uid });
     const keys = Object.keys(data).filter(k => data[k] !== '' && data[k] !== undefined);
     if (keys.length === 0) return res.status(400).json({ error: 'No data provided' });
 
@@ -84,8 +103,9 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   try {
     const uid = req.user.id;
-    const table = getTable(req.user.business_type);
-    const data = req.body;
+    const biz = req.user.business_type;
+    const table = getTable(biz);
+    const data = normalizeIn(biz, { ...req.body });
     const keys = Object.keys(data).filter(k => k !== 'id' && k !== 'user_id');
     let i = 1;
     const sql = `UPDATE ${table} SET ${keys.map(k => `${k}=$${i++}`).join(',')} WHERE id=$${i++} AND user_id=$${i++}`;
