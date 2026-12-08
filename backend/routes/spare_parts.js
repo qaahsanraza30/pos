@@ -8,7 +8,7 @@ router.use(requireAuth, requireActive);
 router.get('/stats/summary', async (req, res) => {
   try {
     const uid = req.user.id;
-    const r   = (await pool.query('SELECT COUNT(*) as total, COALESCE(SUM(stock),0) as totalstock, COALESCE(SUM(price*stock),0) as totalvalue FROM spare_parts WHERE user_id=$1', [uid])).rows[0];
+    const r   = (await pool.query('SELECT COUNT(*) as total, COALESCE(SUM(stock),0) as totalstock, COALESCE(SUM(sell_price*stock),0) as totalvalue FROM spare_parts WHERE user_id=$1', [uid])).rows[0];
     const low = (await pool.query('SELECT COUNT(*) as count FROM spare_parts WHERE user_id=$1 AND stock <= low_stock_threshold AND stock > 0', [uid])).rows[0];
     const out = (await pool.query('SELECT COUNT(*) as count FROM spare_parts WHERE user_id=$1 AND stock = 0', [uid])).rows[0];
     res.json({ total: parseInt(r.total), totalStock: parseInt(r.totalstock), totalValue: parseFloat(r.totalvalue), lowStock: parseInt(low.count), outOfStock: parseInt(out.count) });
@@ -39,11 +39,11 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const uid = req.user.id;
-    const { name, category, brand, price, cost_price, car_type, stock, low_stock_threshold, barcode } = req.body;
-    if (!name || !price) return res.status(400).json({ error: 'Name and price required' });
+    const { name, category, brand, sell_price, cost_price, car_type, stock, low_stock_threshold, barcode } = req.body;
+    if (!name || !sell_price) return res.status(400).json({ error: 'Name and price required' });
     const r = await pool.query(
-      'INSERT INTO spare_parts (user_id,name,category,brand,price,cost_price,car_type,stock,low_stock_threshold,barcode) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id',
-      [uid, name, category || 'General', brand || null, price, cost_price || 0, car_type || '', stock || 0, low_stock_threshold || 5, barcode || null]
+      'INSERT INTO spare_parts (user_id,name,category,brand,sell_price,cost_price,car_type,stock,low_stock_threshold,barcode) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id',
+      [uid, name, category || 'General', brand || null, sell_price, cost_price || 0, car_type || '', stock || 0, low_stock_threshold || 5, barcode || null]
     );
     res.status(201).json({ id: r.rows[0].id });
   } catch (e) { res.status(500).json({ error: e.message }); }
@@ -51,10 +51,10 @@ router.post('/', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   try {
-    const { name, category, brand, price, cost_price, car_type, stock, low_stock_threshold, barcode } = req.body;
+    const { name, category, brand, sell_price, cost_price, car_type, stock, low_stock_threshold, barcode } = req.body;
     await pool.query(
-      'UPDATE spare_parts SET name=$1,category=$2,brand=$3,price=$4,cost_price=$5,car_type=$6,stock=$7,low_stock_threshold=$8,barcode=$9 WHERE id=$10 AND user_id=$11',
-      [name, category || 'General', brand || null, price, cost_price || 0, car_type || '', stock || 0, low_stock_threshold || 5, barcode || null, req.params.id, req.user.id]
+      'UPDATE spare_parts SET name=$1,category=$2,brand=$3,sell_price=$4,cost_price=$5,car_type=$6,stock=$7,low_stock_threshold=$8,barcode=$9 WHERE id=$10 AND user_id=$11',
+      [name, category || 'General', brand || null, sell_price, cost_price || 0, car_type || '', stock || 0, low_stock_threshold || 5, barcode || null, req.params.id, req.user.id]
     );
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: e.message }); }

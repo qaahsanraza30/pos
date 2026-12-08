@@ -142,9 +142,10 @@ router.get('/inventory', async (req, res) => {
       outOfStock = (await pool.query(`SELECT * FROM ${tbl} WHERE user_id=$1 AND stock = 0`, [uid])).rows;
     }
 
+    const priceCol = biz === 'tyre_shop' ? 'sell_price' : 'price';
     const totalValue = biz === 'restaurant'
-      ? (await pool.query(`SELECT COALESCE(SUM(price),0) as value FROM ${tbl} WHERE user_id=$1`, [uid])).rows[0]
-      : (await pool.query(`SELECT COALESCE(SUM(price*stock),0) as value FROM ${tbl} WHERE user_id=$1`, [uid])).rows[0];
+      ? (await pool.query(`SELECT COALESCE(SUM(${priceCol}),0) as value FROM ${tbl} WHERE user_id=$1`, [uid])).rows[0]
+      : (await pool.query(`SELECT COALESCE(SUM(${priceCol}*stock),0) as value FROM ${tbl} WHERE user_id=$1`, [uid])).rows[0];
 
     res.json({ all, lowStock, outOfStock, totalValue: parseFloat(totalValue.value) });
   } catch (e) { res.status(500).json({ error: e.message }); }
@@ -269,11 +270,12 @@ router.get('/yearly', async (req, res) => {
     }
 
     const invTbl = biz === 'tyre_shop' ? 'tyres' : biz === 'pharmacy' ? 'medicines' : biz === 'restaurant' ? 'menu_items' : 'products';
+    const invPriceCol = biz === 'tyre_shop' ? 'sell_price' : 'price';
     let invStats;
     if (biz === 'restaurant') {
-      invStats = (await pool.query(`SELECT COUNT(*) as total, COUNT(*) as totalstock, COALESCE(SUM(price),0) as value FROM ${invTbl} WHERE user_id=$1 AND available=1`, [uid])).rows[0];
+      invStats = (await pool.query(`SELECT COUNT(*) as total, COUNT(*) as totalstock, COALESCE(SUM(${invPriceCol}),0) as value FROM ${invTbl} WHERE user_id=$1 AND available=1`, [uid])).rows[0];
     } else {
-      invStats = (await pool.query(`SELECT COUNT(*) as total, COALESCE(SUM(stock),0) as totalstock, COALESCE(SUM(price*stock),0) as value FROM ${invTbl} WHERE user_id=$1`, [uid])).rows[0];
+      invStats = (await pool.query(`SELECT COUNT(*) as total, COALESCE(SUM(stock),0) as totalstock, COALESCE(SUM(${invPriceCol}*stock),0) as value FROM ${invTbl} WHERE user_id=$1`, [uid])).rows[0];
     }
 
     res.json({
