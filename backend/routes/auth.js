@@ -1,10 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
 const { pool } = require('../db/database');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'tt_secret_key_2025';
 const COOKIE_NAME = 'tt_token';
+const SALT_ROUNDS = 10;
 const COOKIE_OPTS = {
   httpOnly: true, sameSite: 'lax',
   maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -54,10 +56,11 @@ router.post('/register', async (req, res) => {
     const existing = await pool.query('SELECT id FROM users WHERE email=$1', [email]);
     if (existing.rows[0]) return res.status(409).json({ error: 'Email already registered' });
 
+    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
     const selectedPlan = plan === 'lifetime' ? 'lifetime' : 'monthly';
     const result = await pool.query(
       'INSERT INTO users (name,business_name,business_type,email,password,plan,status) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id',
-      [name, business_name || null, business_type, email, password, selectedPlan, 'pending']
+      [name, business_name || null, business_type, email, hashedPassword, selectedPlan, 'pending']
     );
     const newId = result.rows[0].id;
 
@@ -73,9 +76,23 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
 
-    const r = await pool.query('SELECT * FROM users WHERE email=$1 AND password=$2', [email, password]);
+    const r = await pool.query('SELECT * FROM users WHERE email=$1', [email]);
     const user = r.rows[0];
     if (!user) return res.status(401).json({ error: 'Invalid email or password' });
+
+    // Support both bcrypt hashed and legacy plaintext passwords
+    let passwordValid = false;
+    if (user.password.startsWith('$2b$') || user.password.startsWith('$2a$')) {
+      passwordValid = await bcrypt.compare(password, user.password);
+    } else {
+      // Legacy plaintext — verify then upgrade to hash
+      passwordValid = user.password === password;
+      if (passwordValid) {
+        const hashed = await bcrypt.hash(password, SALT_ROUNDS);
+        await pool.query('UPDATE users SET password=$1 WHERE id=$2', [hashed, user.id]);
+      }
+    }
+    if (!passwordValid) return res.status(401).json({ error: 'Invalid email or password' });
 
     if (user.status === 'pending') return res.status(403).json({ error: 'subscription_pending', message: 'Your account is pending activation. Please contact admin.' });
     if (user.status === 'suspended') return res.status(403).json({ error: 'subscription_suspended', message: 'Your subscription has expired. Please renew to continue.' });
@@ -133,9 +150,17 @@ router.put('/profile', requireAuth, async (req, res) => {
     const user = r.rows[0];
     if (!user) return res.status(404).json({ error: 'User not found' });
     if (newPassword) {
-      if (user.password !== currentPassword) return res.status(401).json({ error: 'Current password is incorrect' });
+      // Verify current password (supports both hashed and legacy)
+      let currentValid = false;
+      if (user.password.startsWith('$2b$') || user.password.startsWith('$2a$')) {
+        currentValid = await bcrypt.compare(currentPassword, user.password);
+      } else {
+        currentValid = user.password === currentPassword;
+      }
+      if (!currentValid) return res.status(401).json({ error: 'Current password is incorrect' });
+      const hashed = await bcrypt.hash(newPassword, SALT_ROUNDS);
       await pool.query('UPDATE users SET name=$1,business_name=$2,email=$3,password=$4,phone=$5,address=$6 WHERE id=$7',
-        [name, business_name, email, newPassword, phone || null, address || null, user.id]);
+        [name, business_name, email, hashed, phone || null, address || null, user.id]);
     } else {
       await pool.query('UPDATE users SET name=$1,business_name=$2,email=$3,phone=$4,address=$5 WHERE id=$6',
         [name, business_name, email, phone || null, address || null, user.id]);

@@ -110,12 +110,14 @@ router.get('/:id', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
+  const client = await pool.connect();
   try {
+    await client.query('BEGIN');
     const uid = req.user.id;
     const biz = req.user.business_type;
     const { salesTbl, itemsTbl, itemIdCol, itemNameCol, itemJoinCol, invTbl } = cfg(biz);
     const { customer_id, customer_name, car_number, items, discount, tax, payment_method, notes, table_id } = req.body;
-    if (!items || items.length === 0) return res.status(400).json({ error: 'No items' });
+    if (!items || items.length === 0) { await client.query('ROLLBACK'); return res.status(400).json({ error: 'No items' }); }
 
     const subtotal    = items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
     const discountAmt = discount || 0;
@@ -124,13 +126,13 @@ router.post('/', async (req, res) => {
 
     let saleId;
     if (biz === 'restaurant') {
-      const r = await pool.query(
+      const r = await client.query(
         `INSERT INTO ${salesTbl} (user_id,table_id,customer_name,subtotal,discount,tax,total,payment_method,notes,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'completed') RETURNING id`,
         [uid, table_id || null, customer_name || 'Walk-in', subtotal, discountAmt, taxAmt, total, payment_method || 'Cash', notes || null]
       );
       saleId = r.rows[0].id;
     } else {
-      const r = await pool.query(
+      const r = await client.query(
         `INSERT INTO ${salesTbl} (user_id,customer_id,customer_name,car_number,subtotal,discount,tax,total,payment_method,notes,status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'completed') RETURNING id`,
         [uid, customer_id || null, customer_name || 'Walk-in', car_number || null, subtotal, discountAmt, taxAmt, total, payment_method || 'Cash', notes || null]
       );
@@ -146,56 +148,71 @@ router.post('/', async (req, res) => {
 
       let costPrice = item.cost_price || 0;
       if (!costPrice) {
-        try {
-          const inv = (await pool.query(`SELECT cost_price, cost FROM ${invTable} WHERE id=$1 AND user_id=$2`, [itemId, uid])).rows[0];
-          costPrice = inv ? (inv.cost_price || inv.cost || 0) : 0;
-        } catch (_) {}
+        const inv = (await client.query(`SELECT cost_price, cost FROM ${invTable} WHERE id=$1 AND user_id=$2`, [itemId, uid])).rows[0];
+        costPrice = inv ? (parseFloat(inv.cost_price) || parseFloat(inv.cost) || 0) : 0;
       }
 
-      // Build insert based on business type
       if (biz === 'restaurant') {
-        await pool.query(
+        await client.query(
           `INSERT INTO ${itemsTbl} (user_id,${itemJoinCol},${itemIdCol},${itemNameCol},quantity,unit_price,cost_price,discount,total) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
           [uid, saleId, itemId, itemName, item.quantity, item.unit_price, costPrice, item.discount || 0, itemTotal]
         );
       } else {
-        // sale_items has named columns for all types
         const colMap = {
           tyre_shop:     { idCol: 'tyre_id',     nameCol: 'tyre_name' },
           general_store: { idCol: 'product_id',  nameCol: 'product_name' },
           pharmacy:      { idCol: 'medicine_id', nameCol: 'medicine_name' },
         };
         const cols = colMap[biz] || colMap.tyre_shop;
-        await pool.query(
+        await client.query(
           `INSERT INTO sale_items (user_id,sale_id,${cols.idCol},${cols.nameCol},quantity,unit_price,cost_price,discount,total,item_type) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
           [uid, saleId, itemId, itemName, item.quantity, item.unit_price, costPrice, item.discount || 0, itemTotal, itemType]
         );
       }
 
-      await pool.query(`UPDATE ${invTable} SET stock = stock - $1 WHERE id=$2 AND user_id=$3`, [item.quantity, itemId, uid]).catch(() => {});
+      // Decrement stock — guard against going negative
+      await client.query(
+        `UPDATE ${invTable} SET stock = GREATEST(stock - $1, 0) WHERE id=$2 AND user_id=$3`,
+        [item.quantity, itemId, uid]
+      );
     }
 
+    await client.query('COMMIT');
     res.status(201).json({ id: saleId, message: 'Sale created' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) {
+    await client.query('ROLLBACK');
+    res.status(500).json({ error: e.message });
+  } finally {
+    client.release();
+  }
 });
 
 router.delete('/:id', async (req, res) => {
+  const client = await pool.connect();
   try {
+    await client.query('BEGIN');
     const uid = req.user.id;
     const biz = req.user.business_type;
     const { salesTbl, itemsTbl, itemIdCol, itemJoinCol, invTbl } = cfg(biz);
-    const sale = (await pool.query(`SELECT * FROM ${salesTbl} WHERE id=$1 AND user_id=$2`, [req.params.id, uid])).rows[0];
-    if (!sale) return res.status(404).json({ error: 'Not found' });
+    const sale = (await client.query(`SELECT * FROM ${salesTbl} WHERE id=$1 AND user_id=$2`, [req.params.id, uid])).rows[0];
+    if (!sale) { await client.query('ROLLBACK'); return res.status(404).json({ error: 'Not found' }); }
 
-    const items = (await pool.query(`SELECT * FROM ${itemsTbl} WHERE ${itemJoinCol}=$1 AND user_id=$2`, [req.params.id, uid])).rows;
+    const items = (await client.query(`SELECT * FROM ${itemsTbl} WHERE ${itemJoinCol}=$1 AND user_id=$2`, [req.params.id, uid])).rows;
     for (const item of items) {
       const invTable = item.item_type === 'spare_part' ? 'spare_parts' : invTbl;
-      await pool.query(`UPDATE ${invTable} SET stock = stock + $1 WHERE id=$2 AND user_id=$3`, [item.quantity, item[itemIdCol], uid]).catch(() => {});
+      await client.query(`UPDATE ${invTable} SET stock = stock + $1 WHERE id=$2 AND user_id=$3`, [item.quantity, item[itemIdCol], uid]);
     }
-    await pool.query(`DELETE FROM ${itemsTbl} WHERE ${itemJoinCol}=$1 AND user_id=$2`, [req.params.id, uid]);
-    await pool.query(`DELETE FROM ${salesTbl} WHERE id=$1 AND user_id=$2`, [req.params.id, uid]);
+    await client.query(`DELETE FROM ${itemsTbl} WHERE ${itemJoinCol}=$1 AND user_id=$2`, [req.params.id, uid]);
+    await client.query(`DELETE FROM ${salesTbl} WHERE id=$1 AND user_id=$2`, [req.params.id, uid]);
+
+    await client.query('COMMIT');
     res.json({ message: 'Sale deleted' });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) {
+    await client.query('ROLLBACK');
+    res.status(500).json({ error: e.message });
+  } finally {
+    client.release();
+  }
 });
 
 module.exports = router;

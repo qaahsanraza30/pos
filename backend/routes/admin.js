@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
 const { pool } = require('../db/database');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'tt_secret_key_2025';
+const SALT_ROUNDS = 10;
 const ADMIN_COOKIE = 'tt_admin_token';
 const COOKIE_OPTS = {
   httpOnly: true, sameSite: 'lax',
@@ -26,9 +28,23 @@ function requireAdmin(req, res, next) {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-    const r = await pool.query('SELECT * FROM admins WHERE email=$1 AND password=$2', [email, password]);
+    const r = await pool.query('SELECT * FROM admins WHERE email=$1', [email]);
     const admin = r.rows[0];
     if (!admin) return res.status(401).json({ error: 'Invalid credentials' });
+
+    // Support both bcrypt hashed and legacy plaintext
+    let passwordValid = false;
+    if (admin.password.startsWith('$2b$') || admin.password.startsWith('$2a$')) {
+      passwordValid = await bcrypt.compare(password, admin.password);
+    } else {
+      passwordValid = admin.password === password;
+      if (passwordValid) {
+        const hashed = await bcrypt.hash(password, SALT_ROUNDS);
+        await pool.query('UPDATE admins SET password=$1 WHERE id=$2', [hashed, admin.id]);
+      }
+    }
+    if (!passwordValid) return res.status(401).json({ error: 'Invalid credentials' });
+
     const token = jwt.sign({ id: admin.id, email: admin.email, role: 'admin' }, JWT_SECRET, { expiresIn: '7d' });
     res.cookie(ADMIN_COOKIE, token, COOKIE_OPTS);
     res.json({ id: admin.id, name: admin.name, email: admin.email });
@@ -58,9 +74,17 @@ router.put('/profile', requireAdmin, async (req, res) => {
     if (!admin) return res.status(404).json({ error: 'Admin not found' });
     if (newPassword) {
       if (!currentPassword) return res.status(400).json({ error: 'Current password required' });
-      if (admin.password !== currentPassword) return res.status(401).json({ error: 'Current password is incorrect' });
+      // Support both hashed and legacy
+      let currentValid = false;
+      if (admin.password.startsWith('$2b$') || admin.password.startsWith('$2a$')) {
+        currentValid = await bcrypt.compare(currentPassword, admin.password);
+      } else {
+        currentValid = admin.password === currentPassword;
+      }
+      if (!currentValid) return res.status(401).json({ error: 'Current password is incorrect' });
       if (newPassword.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
-      await pool.query('UPDATE admins SET name=$1,email=$2,password=$3 WHERE id=$4', [name, email, newPassword, admin.id]);
+      const hashed = await bcrypt.hash(newPassword, SALT_ROUNDS);
+      await pool.query('UPDATE admins SET name=$1,email=$2,password=$3 WHERE id=$4', [name, email, hashed, admin.id]);
     } else {
       await pool.query('UPDATE admins SET name=$1,email=$2 WHERE id=$3', [name, email, admin.id]);
     }

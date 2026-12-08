@@ -33,7 +33,18 @@ router.get('/stats/summary', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// Map price <-> sell_price for frontend compatibility
+// Allowed columns per table (SQL injection prevention)
+const ALLOWED_COLS = {
+  tyres:      ['brand','model','size','type','car_type','sell_price','cost_price','stock','low_stock_threshold','barcode','description'],
+  menu_items: ['name','category','size','price','cost','sell_price','available','description'],
+  products:   ['name','brand','category','type','price','cost','sell_price','cost_price','stock','low_stock_threshold','barcode','description'],
+  medicines:  ['name','generic_name','company','category','type','price','cost','sell_price','cost_price','stock','low_stock_threshold','barcode','description','expiry_date'],
+};
+
+const filterKeys = (table, data) => {
+  const allowed = ALLOWED_COLS[table] || [];
+  return Object.fromEntries(Object.entries(data).filter(([k]) => allowed.includes(k)));
+};
 const normalizeOut = (biz, row) => {
   if (biz === 'tyre_shop' && row.sell_price !== undefined) {
     row.price = row.sell_price;
@@ -89,13 +100,14 @@ router.post('/', async (req, res) => {
     const uid = req.user.id;
     const biz = req.user.business_type;
     const table = getTable(biz);
-    const data = normalizeIn(biz, { ...req.body, user_id: uid });
-    const keys = Object.keys(data).filter(k => data[k] !== '' && data[k] !== undefined);
-    if (keys.length === 0) return res.status(400).json({ error: 'No data provided' });
+    const safe = filterKeys(table, normalizeIn(biz, { ...req.body }));
+    safe.user_id = uid;
+    const keys = Object.keys(safe).filter(k => safe[k] !== '' && safe[k] !== undefined);
+    if (keys.length <= 1) return res.status(400).json({ error: 'No data provided' });
 
     let i = 1;
     const sql = `INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => `$${i++}`).join(',')}) RETURNING id`;
-    const r = await pool.query(sql, keys.map(k => data[k]));
+    const r = await pool.query(sql, keys.map(k => safe[k]));
     res.status(201).json({ id: r.rows[0].id });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -105,11 +117,12 @@ router.put('/:id', async (req, res) => {
     const uid = req.user.id;
     const biz = req.user.business_type;
     const table = getTable(biz);
-    const data = normalizeIn(biz, { ...req.body });
-    const keys = Object.keys(data).filter(k => k !== 'id' && k !== 'user_id');
+    const safe = filterKeys(table, normalizeIn(biz, { ...req.body }));
+    const keys = Object.keys(safe).filter(k => k !== 'id' && k !== 'user_id');
+    if (keys.length === 0) return res.status(400).json({ error: 'No data provided' });
     let i = 1;
     const sql = `UPDATE ${table} SET ${keys.map(k => `${k}=$${i++}`).join(',')} WHERE id=$${i++} AND user_id=$${i++}`;
-    await pool.query(sql, [...keys.map(k => data[k]), req.params.id, uid]);
+    await pool.query(sql, [...keys.map(k => safe[k]), req.params.id, uid]);
     res.json({ message: 'Updated' });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });

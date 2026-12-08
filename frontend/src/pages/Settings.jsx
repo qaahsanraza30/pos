@@ -59,10 +59,10 @@ export default function Settings() {
   ] : [];
 
   const stack = [
-    { icon: FaReact,    label:'Frontend', value:'React 19 + Vite',    color:'#4da6ff' },
-    { icon: FaNodeJs,   label:'Backend',  value:'Node.js + Express',  color:'var(--green)' },
-    { icon: FaDatabase, label:'Database', value:'SQLite3',            color:'var(--orange)' },
-    { icon: GiTyre,     label:'Version',  value:'v1.0.0',             color:'var(--gray-400)' },
+    { icon: FaReact,    label:'Frontend', value:'React 19 + Vite',      color:'#4da6ff' },
+    { icon: FaNodeJs,   label:'Backend',  value:'Node.js + Express',    color:'var(--green)' },
+    { icon: FaDatabase, label:'Database', value:'PostgreSQL',           color:'var(--orange)' },
+    { icon: GiTyre,     label:'Version',  value:'v1.0.0',               color:'var(--gray-400)' },
   ];
 
   return (
@@ -155,7 +155,7 @@ export default function Settings() {
             </div>
             <div>
               <div style={{ fontSize:15, fontWeight:800, color:'var(--gray-900)' }}>Database Overview</div>
-              <div style={{ fontSize:12, color:'var(--gray-400)', fontWeight:500, marginTop:1 }}>tyretrack.db — SQLite</div>
+              <div style={{ fontSize:11.5, color:'var(--gray-400)', fontWeight:500, marginTop:1 }}>Railway PostgreSQL — Cloud Database</div>
             </div>
           </div>
           <button onClick={loadStats} style={{ width:34, height:34, borderRadius:9, border:'1.5px solid var(--gray-200)', background:'white', display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', color:'var(--gray-500)', fontSize:17, transition:'all 0.15s' }}
@@ -171,7 +171,7 @@ export default function Settings() {
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:14 }}>
                 <div>
                   <div style={{ fontSize:13, fontWeight:700, color:'var(--gray-700)', marginBottom:3 }}>Database Size</div>
-                  <div style={{ fontSize:11.5, color:'var(--gray-400)', fontWeight:500 }}>tyretrack.db · SQLite</div>
+                  <div style={{ fontSize:11.5, color:'var(--gray-400)', fontWeight:500 }}>Railway PostgreSQL</div>
                 </div>
                 <div style={{ textAlign:'right' }}>
                   <div style={{ fontSize:26, fontWeight:900, color:'var(--orange)', letterSpacing:'-1px', lineHeight:1 }}>{dbStats.dbSizeKB} <span style={{ fontSize:14, fontWeight:700 }}>KB</span></div>
@@ -297,10 +297,10 @@ export default function Settings() {
           <div className="card">
             <div style={{ fontSize:15, fontWeight:800, marginBottom:14, color:'var(--gray-900)' }}>Quick Info</div>
             {[
-              { label:'API Port',      value:':5000',          color:'var(--green)' },
+            { label:'API Port',      value:':5000',          color:'var(--green)' },
               { label:'Frontend Port', value:':5173',          color:'var(--blue)' },
-              { label:'Database File', value:'tyretrack.db',   color:'var(--orange)' },
-              { label:'DB Engine',     value:'SQLite3',        color:'var(--purple)' },
+              { label:'Database',      value:'PostgreSQL',     color:'var(--orange)' },
+              { label:'DB Host',       value:'Railway Cloud',  color:'var(--purple)' },
             ].map(item => (
               <div key={item.label} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'10px 0', borderBottom:'1px solid var(--gray-100)' }}>
                 <span style={{ fontSize:13, color:'var(--gray-500)', fontWeight:600 }}>{item.label}</span>
