@@ -36,27 +36,27 @@ router.get('/stats/summary', async (req, res) => {
 // Allowed columns per table (SQL injection prevention)
 const ALLOWED_COLS = {
   tyres:      ['brand','model','size','type','car_type','sell_price','cost_price','stock','low_stock_threshold','barcode','description'],
-  menu_items: ['name','category','size','price','cost','sell_price','available','description'],
-  products:   ['name','brand','category','type','price','cost','sell_price','cost_price','stock','low_stock_threshold','barcode','description'],
-  medicines:  ['name','generic_name','company','category','type','price','cost','sell_price','cost_price','stock','low_stock_threshold','barcode','description','expiry_date'],
+  menu_items: ['name','category','size','type','sell_price','cost','available','description'],
+  products:   ['name','brand','category','type','sell_price','cost_price','stock','low_stock_threshold','barcode','description'],
+  medicines:  ['name','generic_name','company','category','type','sell_price','cost_price','stock','low_stock_threshold','barcode','description','expiry_date'],
 };
 
 const filterKeys = (table, data) => {
   const allowed = ALLOWED_COLS[table] || [];
   return Object.fromEntries(Object.entries(data).filter(([k]) => allowed.includes(k)));
 };
+
 const normalizeOut = (biz, row) => {
-  if (biz === 'tyre_shop' && row.sell_price !== undefined) {
-    row.price = row.sell_price;
-  }
+  // Always expose sell_price as price for frontend
+  if (row.sell_price !== undefined) row.price = row.sell_price;
+  if (biz === 'restaurant' && row.cost !== undefined) row.cost_price = row.cost;
   return row;
 };
 
 const normalizeIn = (biz, data) => {
-  if (biz === 'tyre_shop' && data.price !== undefined) {
-    data.sell_price = data.price;
-    delete data.price;
-  }
+  // Map price -> sell_price, cost -> cost_price for all business types
+  if (data.price !== undefined) { data.sell_price = data.price; delete data.price; }
+  if (biz === 'restaurant' && data.cost !== undefined) { /* keep cost as-is for menu_items */ }
   return data;
 };
 
@@ -102,14 +102,17 @@ router.post('/', async (req, res) => {
     const table = getTable(biz);
     const safe = filterKeys(table, normalizeIn(biz, { ...req.body }));
     safe.user_id = uid;
-    const keys = Object.keys(safe).filter(k => safe[k] !== '' && safe[k] !== undefined);
+    const keys = Object.keys(safe).filter(k => safe[k] !== '' && safe[k] !== undefined && safe[k] !== null);
     if (keys.length <= 1) return res.status(400).json({ error: 'No data provided' });
 
     let i = 1;
     const sql = `INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => `$${i++}`).join(',')}) RETURNING id`;
     const r = await pool.query(sql, keys.map(k => safe[k]));
     res.status(201).json({ id: r.rows[0].id });
-  } catch (e) { res.status(500).json({ error: e.message }); }
+  } catch (e) {
+    console.error('[POST /tyres] ERROR:', e.message);
+    res.status(500).json({ error: e.message });
+  }
 });
 
 router.put('/:id', async (req, res) => {
