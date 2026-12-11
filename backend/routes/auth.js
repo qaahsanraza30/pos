@@ -175,6 +175,20 @@ router.put('/profile', requireAuth, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+router.get('/settings', requireAuth, async (req, res) => {
+  try {
+    const r = await pool.query('SELECT settings FROM users WHERE id=$1', [req.user.id]);
+    res.json(r.rows[0]?.settings || {});
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+router.put('/settings', requireAuth, async (req, res) => {
+  try {
+    await pool.query('UPDATE users SET settings=$1 WHERE id=$2', [req.body, req.user.id]);
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 module.exports = router;
 module.exports.requireAuth = requireAuth;
 module.exports.requireActive = requireActive;

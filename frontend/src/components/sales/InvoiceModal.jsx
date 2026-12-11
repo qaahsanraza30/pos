@@ -2,20 +2,34 @@ import { MdPrint, MdClose } from 'react-icons/md';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
+import { authAPI } from '../../api';
 
 const f = n => Number(n||0).toFixed(2);
 const toWa = ph => { if(!ph) return ''; const d=ph.replace(/\D/g,''); return d.startsWith('0')?d.slice(1):d; };
 
 export default function InvoiceModal({ lastSale, user, currency, onClose }) {
-  const cur    = currency || 'PKR';
-  const bi     = (() => { try { return JSON.parse(localStorage.getItem('business_print_info')||'{}'); } catch { return {}; } })();
+  const cur = currency || 'PKR';
+  const [bi, setBi] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('business_print_info')||'{}'); } catch { return {}; }
+  });
+
+  useEffect(() => {
+    authAPI.getSettings().then(r => {
+      const s = r.data || {};
+      if (s.businessInfo) {
+        setBi(s.businessInfo);
+        localStorage.setItem('business_print_info', JSON.stringify(s.businessInfo));
+      }
+    }).catch(() => {});
+  }, []);
+
   const shop   = bi.businessName   || user?.business_name || 'My Shop';
   const shopAr = bi.businessNameAr || '';
-  const addr   = bi.address  || '';
-  const addrAr = bi.addressAr|| '';
-  const ph     = bi.phone    || '';
-  const em     = bi.email    || '';
-  const vat    = bi.vatNo    || '';
+  const addr   = bi.address   || '';
+  const addrAr = bi.addressAr || '';
+  const ph     = bi.phone     || '';
+  const em     = bi.email     || '';
+  const vat    = bi.vatNo     || '';
   const logo   = bi.logoBase64 || '';
 
   const sub    = Number(lastSale.subtotal ?? lastSale.items?.reduce((s,i)=>s+i.unit_price*i.quantity,0) ?? 0);

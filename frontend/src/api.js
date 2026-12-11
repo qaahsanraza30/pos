@@ -64,6 +64,8 @@ export const authAPI = {
   me: () => api.get('/auth/me'),
   getProfile: () => api.get('/auth/profile'),
   updateProfile: (data) => api.put('/auth/profile', data),
+  getSettings: () => api.get('/auth/settings'),
+  saveSettings: (data) => api.put('/auth/settings', data),
 };
 
 export const adminAPI = {

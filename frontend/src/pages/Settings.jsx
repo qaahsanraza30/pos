@@ -1,17 +1,16 @@
 import { useState, useEffect } from 'react';
-import { customersAPI, reportsAPI } from '../api';
+import { customersAPI, reportsAPI, authAPI } from '../api';
 import { MdAdd, MdDelete, MdPerson, MdInfo, MdStorage, MdRefresh, MdChevronLeft, MdChevronRight, MdBusiness, MdPhone, MdLocationOn, MdSave } from 'react-icons/md';
 import { FaNodeJs, FaReact, FaDatabase, FaTable, FaShoppingCart, FaUsers, FaTruck } from 'react-icons/fa';
 import { GiTyre } from 'react-icons/gi';
 import toast from 'react-hot-toast';
 
 const fmt = n => Number(n||0).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
-const BINFO_KEY = 'business_print_info';
-const getBInfo = () => { try { return JSON.parse(localStorage.getItem(BINFO_KEY)||'{}'); } catch { return {}; } };
 
 export default function Settings() {
-  const [bInfo, setBInfo] = useState(getBInfo);
+  const [bInfo, setBInfo] = useState({});
   const [bInfoSaved, setBInfoSaved] = useState(false);
+  const [settingsLoading, setSettingsLoading] = useState(true);
   const [customers, setCustomers] = useState([]);
   const [form, setForm] = useState({ name:'', phone:'', email:'', address:'' });
   const [showModal, setShowModal] = useState(false);
@@ -33,7 +32,17 @@ export default function Settings() {
     reportsAPI.getDbStats().then(r => setDbStats(r.data)).finally(() => setLoadingStats(false));
   };
 
-  useEffect(() => { load(); loadStats(); }, []);
+  useEffect(() => {
+    // Load settings from DB
+    authAPI.getSettings().then(r => {
+      const s = r.data || {};
+      setBInfo(s.businessInfo || {});
+      // Also sync currency to localStorage for other components
+      if (s.currency) localStorage.setItem('inv_currency', s.currency);
+    }).catch(() => {}).finally(() => setSettingsLoading(false));
+    load();
+    loadStats();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -141,7 +150,18 @@ export default function Settings() {
             </div>
           ))}
         </div>
-        <button onClick={() => { localStorage.setItem(BINFO_KEY, JSON.stringify(bInfo)); setBInfoSaved(true); toast.success('Saved!'); setTimeout(()=>setBInfoSaved(false),2000); }}
+        <button onClick={async () => {
+            try {
+              // Save to DB
+              const current = (await authAPI.getSettings()).data || {};
+              await authAPI.saveSettings({ ...current, businessInfo: bInfo });
+              // Also update localStorage for InvoiceModal (same device instant update)
+              localStorage.setItem('business_print_info', JSON.stringify(bInfo));
+              setBInfoSaved(true);
+              toast.success('Saved!');
+              setTimeout(() => setBInfoSaved(false), 2000);
+            } catch { toast.error('Save failed'); }
+          }}
           style={{ marginTop:14, padding:'9px 20px', borderRadius:6, border:'none', background:'var(--orange)', color:'white', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:'inherit', display:'flex', alignItems:'center', gap:6 }}>
           <MdSave style={{ fontSize:16 }} /> {bInfoSaved ? 'Saved!' : 'Save Info'}
         </button>
