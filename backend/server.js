@@ -16,30 +16,49 @@ app.use('/api/auth',  require('./routes/auth'));
 app.use('/api/admin', require('./routes/admin'));
 
 // ── Shared routes (all business types) ───────────────────────────────────────
-app.use('/api/customers',  require('./routes/customers'));
-app.use('/api/suppliers',  require('./routes/suppliers'));
+app.use('/api/customers', require('./routes/customers'));
+app.use('/api/suppliers', require('./routes/suppliers'));
+app.use('/api/checkups',  require('./routes/checkups'));
 
-// ── Tyre Shop ─────────────────────────────────────────────────────────────────
-app.use('/api/tyres',       require('./routes/tyre_shop/inventory'));
+// ── Business-type router middleware ──────────────────────────────────────────
+// Routes are selected based on the authenticated user's business_type
+const { requireAuth } = require('./routes/auth');
+
+const bizRouter = (routeMap) => (req, res, next) => {
+  requireAuth(req, res, () => {
+    const biz = req.user?.business_type;
+    const handler = routeMap[biz];
+    if (handler) return handler(req, res, next);
+    res.status(403).json({ error: `Unsupported business type: ${biz}` });
+  });
+};
+
+// ── Inventory routes (/api/tyres) ─────────────────────────────────────────────
+app.use('/api/tyres', bizRouter({
+  tyre_shop:     require('./routes/tyre_shop/inventory'),
+  restaurant:    require('./routes/restaurant/inventory'),
+  general_store: require('./routes/general_store/inventory'),
+  pharmacy:      require('./routes/pharmacy/inventory'),
+}));
+
+// ── Spare Parts (/api/spare-parts) — tyre_shop only ──────────────────────────
 app.use('/api/spare-parts', require('./routes/tyre_shop/spare_parts'));
-app.use('/api/sales',       require('./routes/tyre_shop/sales'));
-app.use('/api/reports',     require('./routes/tyre_shop/reports'));
 
-// ── Restaurant ────────────────────────────────────────────────────────────────
-app.use('/api/tyres',   require('./routes/restaurant/inventory'));
-app.use('/api/sales',   require('./routes/restaurant/sales'));
-app.use('/api/reports', require('./routes/restaurant/reports'));
+// ── Sales routes (/api/sales) ─────────────────────────────────────────────────
+app.use('/api/sales', bizRouter({
+  tyre_shop:     require('./routes/tyre_shop/sales'),
+  restaurant:    require('./routes/restaurant/sales'),
+  general_store: require('./routes/general_store/sales'),
+  pharmacy:      require('./routes/pharmacy/sales'),
+}));
 
-// ── General Store ─────────────────────────────────────────────────────────────
-app.use('/api/tyres',   require('./routes/general_store/inventory'));
-app.use('/api/sales',   require('./routes/general_store/sales'));
-app.use('/api/reports', require('./routes/general_store/reports'));
-
-// ── Pharmacy ──────────────────────────────────────────────────────────────────
-app.use('/api/tyres',    require('./routes/pharmacy/inventory'));
-app.use('/api/sales',    require('./routes/pharmacy/sales'));
-app.use('/api/reports',  require('./routes/pharmacy/reports'));
-app.use('/api/checkups', require('./routes/checkups'));
+// ── Reports routes (/api/reports) ─────────────────────────────────────────────
+app.use('/api/reports', bizRouter({
+  tyre_shop:     require('./routes/tyre_shop/reports'),
+  restaurant:    require('./routes/restaurant/reports'),
+  general_store: require('./routes/general_store/reports'),
+  pharmacy:      require('./routes/pharmacy/reports'),
+}));
 
 // ── Health ────────────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'POS Platform API running', db: 'postgresql' }));
