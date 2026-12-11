@@ -148,8 +148,8 @@ router.post('/', async (req, res) => {
 
       let costPrice = item.cost_price || 0;
       if (!costPrice) {
-        const inv = (await client.query(`SELECT cost_price, cost FROM ${invTable} WHERE id=$1 AND user_id=$2`, [itemId, uid])).rows[0];
-        costPrice = inv ? (parseFloat(inv.cost_price) || parseFloat(inv.cost) || 0) : 0;
+        const inv = (await client.query(`SELECT cost_price FROM ${invTable} WHERE id=$1 AND user_id=$2`, [itemId, uid])).rows[0];
+        costPrice = inv ? (parseFloat(inv.cost_price) || 0) : 0;
       }
 
       if (biz === 'restaurant') {

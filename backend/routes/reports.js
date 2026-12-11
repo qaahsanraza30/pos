@@ -31,19 +31,19 @@ const costExpr = (biz, siAlias = 'si') => {
   if (biz === 'pharmacy') {
     return `CASE
       WHEN ${siAlias}.cost_price > 0 THEN ${siAlias}.cost_price * ${siAlias}.quantity
-      ELSE COALESCE((SELECT m.cost FROM medicines m WHERE m.id = ${siAlias}.medicine_id AND m.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
+      ELSE COALESCE((SELECT m.cost_price FROM medicines m WHERE m.id = ${siAlias}.medicine_id AND m.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
     END`;
   }
   if (biz === 'general_store') {
     return `CASE
       WHEN ${siAlias}.cost_price > 0 THEN ${siAlias}.cost_price * ${siAlias}.quantity
-      ELSE COALESCE((SELECT p.cost FROM products p WHERE p.id = ${siAlias}.product_id AND p.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
+      ELSE COALESCE((SELECT p.cost_price FROM products p WHERE p.id = ${siAlias}.product_id AND p.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
     END`;
   }
   if (biz === 'restaurant') {
     return `CASE
       WHEN ${siAlias}.cost_price > 0 THEN ${siAlias}.cost_price * ${siAlias}.quantity
-      ELSE COALESCE((SELECT m.cost FROM menu_items m WHERE m.id = ${siAlias}.item_id AND m.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
+      ELSE COALESCE((SELECT m.cost_price FROM menu_items m WHERE m.id = ${siAlias}.item_id AND m.user_id = ${siAlias}.user_id), 0) * ${siAlias}.quantity
     END`;
   }
   return `COALESCE(${siAlias}.cost_price, 0) * ${siAlias}.quantity`;
