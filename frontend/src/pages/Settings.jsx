@@ -98,9 +98,9 @@ export default function Settings() {
           </label>
           <div style={{ display:'flex', alignItems:'center', gap:14 }}>
             {/* Preview */}
-            <div style={{ width:72, height:72, borderRadius:10, border:'2px dashed var(--gray-200)', background:'var(--gray-50)', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', flexShrink:0 }}>
+            <div style={{ width:80, height:80, borderRadius:10, border:'2px dashed var(--gray-200)', background:'var(--gray-50)', display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden', flexShrink:0 }}>
               {bInfo.logoBase64
-                ? <img src={bInfo.logoBase64} alt="logo" style={{ width:'100%', height:'100%', objectFit:'contain' }} />
+                ? <img src={bInfo.logoBase64} alt="logo" style={{ width:'100%', height:'100%', objectFit:'contain', objectPosition:'center' }} />
                 : <MdBusiness style={{ fontSize:28, color:'var(--gray-300)' }} />
               }
             </div>
@@ -111,7 +111,6 @@ export default function Settings() {
                 <input type="file" accept="image/*" style={{ display:'none' }} onChange={e => {
                   const file = e.target.files[0];
                   if (!file) return;
-                  if (file.size > 500 * 1024) { toast.error('Image too large. Max 500KB'); return; }
                   const reader = new FileReader();
                   reader.onload = ev => setBInfo(p => ({ ...p, logoBase64: ev.target.result }));
                   reader.readAsDataURL(file);
@@ -123,7 +122,7 @@ export default function Settings() {
                   Remove
                 </button>
               )}
-              <div style={{ fontSize:11, color:'var(--gray-400)', marginTop:5 }}>PNG, JPG — max 500KB. Will appear on invoice header.</div>
+              <div style={{ fontSize:11, color:'var(--gray-400)', marginTop:5 }}>PNG, JPG, SVG, WebP — any size. Will appear on invoice header.</div>
             </div>
           </div>
         </div>
