@@ -42,6 +42,7 @@ export default function SpareParts({ user }) {
   }, []);
 
   const load = () => {
+    if (user?.business_type !== 'tyre_shop') { setLoading(false); return; }
     setLoading(true);
     const params = {};
     if (search) params.search = search;

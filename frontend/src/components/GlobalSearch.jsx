@@ -214,7 +214,7 @@ export default function GlobalSearch() {
                         icon={<div style={{ width: 36, height: 36, borderRadius: 9, background: 'var(--green-bg)', border: '1.5px solid rgba(5,150,105,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><MdReceiptLong style={{ color: 'var(--green)', fontSize: 18 }} /></div>}
                         title={`Sale #${s.id} — ${s.customer_name}`}
                         sub={new Date(s.created_at).toLocaleString()}
-                        right={<span style={{ fontWeight: 900, color: 'var(--green)', fontSize: 14 }}>${s.total.toFixed(2)}</span>}
+                        right={<span style={{ fontWeight: 900, color: 'var(--green)', fontSize: 14 }}>${Number(s.total||0).toFixed(2)}</span>}
                         badge={{ label: s.status, color: s.status === 'completed' ? 'var(--green)' : 'var(--orange)', bg: s.status === 'completed' ? 'var(--green-bg)' : 'var(--orange-50)' }}
                       />
                     );
