@@ -4,7 +4,7 @@ import { MdSearch, MdClose, MdInventory2, MdPerson, MdReceiptLong, MdArrowForwar
 import { GiTyre } from 'react-icons/gi';
 import { tyresAPI, customersAPI, salesAPI } from '../api';
 
-export default function GlobalSearch() {
+export default function GlobalSearch({ user }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState({ tyres: [], customers: [], sales: [] });
@@ -35,6 +35,7 @@ export default function GlobalSearch() {
     const t = setTimeout(async () => {
       setLoading(true);
       try {
+        const isTyreShop = user?.business_type === 'tyre_shop';
         const [ty, cu, sa] = await Promise.all([
           tyresAPI.getAll({ search: query }),
           customersAPI.getAll({ search: query }),

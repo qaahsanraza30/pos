@@ -182,7 +182,7 @@ export default function Topbar({ onMenuClick, user }) {
       </div>
 
       <div className="topbar-right">
-        <GlobalSearch />
+        <GlobalSearch user={user} />
 
 
         <div style={{ position: 'relative' }}>
